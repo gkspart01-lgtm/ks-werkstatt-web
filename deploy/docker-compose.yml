@@ -1,0 +1,46 @@
+# KS-Werkstatt.de – Website + Kontaktformular hinter Traefik
+# Start:  cp .env.example .env  &&  (Werte eintragen)  &&  docker compose up -d
+services:
+  ks-werkstatt:
+    image: ghcr.io/${GHCR_IMAGE:-gkspart01-lgtm/ks-werkstatt-web}:latest
+    container_name: ks-werkstatt
+    restart: unless-stopped
+    env_file: .env
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 48m
+    cpus: 0.5
+    networks: [traefik]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
+      - traefik.http.services.ks-werkstatt.loadbalancer.server.port=8080
+
+      # Test-Domain (jetzt)
+      - traefik.http.routers.ks-test.rule=Host(`ks.mehrwert.icu`)
+      - traefik.http.routers.ks-test.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.ks-test.tls=true
+      - traefik.http.routers.ks-test.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.routers.ks-test.middlewares=ks-compress
+      - traefik.http.routers.ks-test.service=ks-werkstatt
+
+      # Echte Domain (später einkommentieren, sobald DNS auf den Server zeigt)
+      # - traefik.http.routers.ks-prod.rule=Host(`ks-werkstatt.de`) || Host(`www.ks-werkstatt.de`)
+      # - traefik.http.routers.ks-prod.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      # - traefik.http.routers.ks-prod.tls=true
+      # - traefik.http.routers.ks-prod.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      # - traefik.http.routers.ks-prod.middlewares=ks-www,ks-compress
+      # - traefik.http.routers.ks-prod.service=ks-werkstatt
+      # - traefik.http.middlewares.ks-www.redirectregex.regex=^https://www\.ks-werkstatt\.de/(.*)
+      # - traefik.http.middlewares.ks-www.redirectregex.replacement=https://ks-werkstatt.de/$${1}
+      # - traefik.http.middlewares.ks-www.redirectregex.permanent=true
+
+      - traefik.http.middlewares.ks-compress.compress=true
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-proxy}
