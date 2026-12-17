@@ -16,7 +16,7 @@ services:
     networks: [traefik]
     labels:
       - traefik.enable=true
-      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik-net}
       - traefik.http.services.ks-werkstatt.loadbalancer.server.port=8080
 
       # Test-Domain (jetzt)
@@ -43,4 +43,4 @@ services:
 networks:
   traefik:
     external: true
-    name: ${TRAEFIK_NETWORK:-proxy}
+    name: ${TRAEFIK_NETWORK:-traefik-net}
