@@ -24,8 +24,7 @@ Dockerfile Image für ghcr.io (wird per GitHub Actions gebaut)
    `ks-werkstatt-web` entweder auf *public* stellen oder auf dem VPS `docker login ghcr.io`
    (Token mit `read:packages`).
 2. Fine-grained Token anlegen: nur dieses Repo, *Contents: Read-only* → `GITHUB_TOKEN`.
-3. `deploy/` auf den Server kopieren, `cp .env.example .env`, Werte eintragen
-   (`GHCR_IMAGE`, `GITHUB_REPO`, `GITHUB_TOKEN`, `WEBHOOK_SECRET`, Traefik-Namen).
+3. `deploy/docker-compose.yml` auf den Server kopieren (eine `.env` ist optional).
 4. `docker compose pull && docker compose up -d`
 5. Webhook im Repo: Settings → Webhooks → `https://ks.mehrwert.icu/_hook/github`,
    Content type `application/json`, Secret = `WEBHOOK_SECRET`, Event „push“.

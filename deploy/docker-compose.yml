@@ -1,11 +1,21 @@
 # KS-Werkstatt.de – Website + Kontaktformular hinter Traefik
-# Start:  cp .env.example .env  &&  (Werte eintragen)  &&  docker compose up -d
+# Start: docker compose up -d   (eine .env ist optional, siehe .env.example)
 services:
   ks-werkstatt:
     image: ghcr.io/${GHCR_IMAGE:-gkspart01-lgtm/ks-werkstatt-web}:latest
     container_name: ks-werkstatt
     restart: unless-stopped
-    env_file: .env
+    environment:
+      GITHUB_REPO: ${GITHUB_REPO:-gkspart01-lgtm/ks-werkstatt-web}
+      SYNC_INTERVAL: ${SYNC_INTERVAL:-5m}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_TO: ${MAIL_TO:-}
     read_only: true
     tmpfs:
       - /tmp:size=64m,mode=1777
