@@ -192,3 +192,30 @@ textarea { min-height: 150px; resize: vertical; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Demnächst-Karte */
+.card { position: relative; }
+.card-soon { opacity: .72; border-style: dashed; }
+.card-soon:hover { transform: none; border-color: rgba(156,163,175,.3); }
+.badge { position: absolute; top: 1rem; right: 1rem; background: rgba(245,158,11,.15); color: var(--orange); border: 1px solid rgba(245,158,11,.5); font-size: .78rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; }
+#leistungen .kicker, #ablauf .kicker { margin-bottom: 1.5rem; }
+
+/* Shop */
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.product { background: var(--anthrazit); border: 1px solid rgba(156,163,175,.16); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.product-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.product-body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
+.product-body p { font-size: .95rem; }
+.product-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.price { font-weight: 800; color: #fff; }
+.price small { font-weight: 500; color: var(--grau); }
+.btn-small { padding: .5rem .9rem; font-size: .9rem; }
+.btn.added { background: transparent; color: var(--orange); }
+
+/* Warenkorb im Formular */
+.cart { margin-bottom: 1rem; padding: .9rem 1rem; border: 1px solid rgba(245,158,11,.5); border-radius: 10px; background: rgba(245,158,11,.08); }
+.cart-title { margin: 0 0 .4rem; font-weight: 700; }
+.cart-list { list-style: none; margin: 0; padding: 0; }
+.cart-list li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .2rem 0; }
+.cart-list button { background: none; border: 0; color: var(--grau); cursor: pointer; font: inherit; font-size: 1.1rem; }
+.cart-list button:hover { color: #fca5a5; }

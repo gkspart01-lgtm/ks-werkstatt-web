@@ -27,6 +27,7 @@ var topics = map[string]bool{
 	"Klemmbausteine":          true,
 	"3D-Druck nach Maß":       true,
 	"Hausmodell / Aufsteller": true,
+	"Shop-Artikel":            true,
 	"Sonstiges":               true,
 }
 
@@ -68,7 +69,7 @@ func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
 	ip := clientIP(r, c.cfg.TrustProxy)
 	if !c.limiter.allow(ip) {
 		slog.Warn("kontakt: rate limit", "ip", ip)
-		reply(http.StatusTooManyRequests, "Zu viele Anfragen. Bitte später erneut versuchen.")
+		reply(http.StatusTooManyRequests, "Zu viele Anfragen. Versuch es bitte später nochmal.")
 		return
 	}
 
@@ -99,25 +100,25 @@ func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
 	addr, err := mail.ParseAddress(in.Email)
 	switch {
 	case in.Name == "" || utf8.RuneCountInString(in.Name) > 100:
-		reply(http.StatusBadRequest, "Bitte einen Namen angeben.")
+		reply(http.StatusBadRequest, "Bitte gib deinen Namen an.")
 		return
 	case err != nil || addr.Address != in.Email || len(in.Email) > 200:
-		reply(http.StatusBadRequest, "Bitte eine gültige E-Mail-Adresse angeben.")
+		reply(http.StatusBadRequest, "Bitte gib eine gültige E-Mail-Adresse an.")
 		return
 	case utf8.RuneCountInString(in.Phone) > 50:
 		reply(http.StatusBadRequest, "Die Telefonnummer ist zu lang.")
 		return
 	case in.Message == "" || utf8.RuneCountInString(in.Message) > 5000:
-		reply(http.StatusBadRequest, "Bitte eine Nachricht (max. 5000 Zeichen) eingeben.")
+		reply(http.StatusBadRequest, "Bitte schreib eine Nachricht (max. 5000 Zeichen).")
 		return
 	case r.PostFormValue("datenschutz") != "ja":
-		reply(http.StatusBadRequest, "Bitte der Verarbeitung der Daten zustimmen.")
+		reply(http.StatusBadRequest, "Bitte stimm der Verarbeitung deiner Daten zu.")
 		return
 	}
 
 	if err := c.send(r.Context(), in); err != nil {
 		slog.Error("kontakt: versand fehlgeschlagen", "err", err)
-		reply(http.StatusBadGateway, "Die Nachricht konnte gerade nicht versendet werden. Bitte später erneut versuchen oder direkt per E-Mail schreiben.")
+		reply(http.StatusBadGateway, "Die Nachricht konnte gerade nicht versendet werden. Versuch es bitte später nochmal oder schreib mir direkt eine E-Mail.")
 		return
 	}
 	slog.Info("kontakt: anfrage versendet", "thema", in.Topic)
