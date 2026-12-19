@@ -14,56 +14,99 @@
     });
   }
 
-  var form = document.querySelector("form.kontakt");
-  if (!form) return;
+  // Anfrage (Produkte + Formularfelder) bleibt beim Seitenwechsel erhalten.
+  // Gespeichert wird nur im Browser (sessionStorage), bis der Tab geschlossen wird.
+  var KEY = "ksw-anfrage";
+  var FIELDS = ["name", "email", "telefon", "bereich", "nachricht"];
+  var state = { cart: [], fields: {} };
+  try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch (e) {}
+  state.cart = state.cart || []; state.fields = state.fields || {};
+  function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
-  // Shop: Produkte als Text in die Anfrage übernehmen
-  var cart = [];
-  var cartBox = form.querySelector(".cart");
-  var cartList = form.querySelector(".cart-list");
-  var msg = form.querySelector("#f-msg");
-  var topic = form.querySelector("#f-bereich");
-  var PREFIX = "Ich interessiere mich für:";
-
-  function syncMessage() {
-    var rest = msg.value.split("\n\n" ).filter(function (b) { return b.indexOf(PREFIX) !== 0; }).join("\n\n").trim();
-    var list = cart.length ? PREFIX + "\n" + cart.map(function (p) { return "- " + p; }).join("\n") : "";
-    msg.value = [list, rest].filter(Boolean).join("\n\n");
-  }
-  function render() {
-    cartBox.hidden = cart.length === 0;
-    cartList.innerHTML = "";
-    cart.forEach(function (p, i) {
-      var li = document.createElement("li");
-      li.textContent = p;
-      var x = document.createElement("button");
-      x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", p + " entfernen");
-      x.addEventListener("click", function () { cart.splice(i, 1); update(); });
-      li.appendChild(x);
-      cartList.appendChild(li);
+  function renderCount() {
+    document.querySelectorAll(".cart-count").forEach(function (el) {
+      el.hidden = state.cart.length === 0;
+      el.textContent = state.cart.length;
+    });
+    document.querySelectorAll(".cart-bar").forEach(function (el) {
+      el.hidden = state.cart.length === 0;
+      el.querySelector(".cart-n").textContent = state.cart.length;
     });
     document.querySelectorAll(".add").forEach(function (b) {
-      var on = cart.indexOf(b.dataset.product) >= 0;
+      var on = state.cart.indexOf(b.dataset.product) >= 0;
       b.classList.toggle("added", on);
       b.textContent = on ? "✓ In der Anfrage" : "＋ Zur Anfrage";
     });
   }
-  function update() { syncMessage(); render(); }
+
   document.querySelectorAll(".add").forEach(function (b) {
     b.addEventListener("click", function () {
       var p = b.dataset.product;
-      var i = cart.indexOf(p);
-      if (i >= 0) { cart.splice(i, 1); } else { cart.push(p); topic.value = "Shop-Artikel"; }
-      update();
-      if (i < 0) document.getElementById("kontakt").scrollIntoView({ behavior: "smooth" });
+      var i = state.cart.indexOf(p);
+      if (i >= 0) state.cart.splice(i, 1);
+      else { state.cart.push(p); state.fields.bereich = "Shop-Artikel"; }
+      save(); renderCount(); renderCart();
     });
   });
 
-  if (!window.fetch) return;
+  var form = document.querySelector("form.kontakt");
+  var PREFIX = "Ich interessiere mich für:";
+
+  function renderCart() {
+    if (!form) return;
+    var box = form.querySelector(".cart"), list = form.querySelector(".cart-list");
+    box.hidden = state.cart.length === 0;
+    list.innerHTML = "";
+    state.cart.forEach(function (p, i) {
+      var li = document.createElement("li");
+      li.textContent = p;
+      var x = document.createElement("button");
+      x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", p + " entfernen");
+      x.addEventListener("click", function () { state.cart.splice(i, 1); save(); renderCount(); renderCart(); });
+      li.appendChild(x);
+      list.appendChild(li);
+    });
+  }
+
+  renderCount();
+  if (!form) return;
+
+  // Felder wiederherstellen und bei jeder Eingabe sichern
+  FIELDS.forEach(function (n) {
+    var el = form.elements[n];
+    if (!el) return;
+    if (state.fields[n] != null) el.value = state.fields[n];
+    el.addEventListener("input", function () { state.fields[n] = el.value; save(); });
+    el.addEventListener("change", function () { state.fields[n] = el.value; save(); });
+  });
+  renderCart();
+
   var status = form.querySelector(".form-status");
   function show(ok, msg) { status.className = "form-status " + (ok ? "ok" : "err"); status.textContent = msg; }
 
+  // Produktliste wird beim Absenden vor die Nachricht gesetzt
+  function payload() {
+    var data = new URLSearchParams(new FormData(form));
+    if (state.cart.length) {
+      var list = PREFIX + "\n" + state.cart.map(function (p) { return "- " + p; }).join("\n");
+      data.set("nachricht", list + "\n\n" + (data.get("nachricht") || ""));
+    }
+    return data;
+  }
+  function done() {
+    state = { cart: [], fields: {} };
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    form.reset(); renderCount(); renderCart();
+  }
+
+  var msg = form.elements.nachricht;
   form.addEventListener("submit", function (e) {
+    // Mit Produkten ist die Nachricht optional
+    msg.required = state.cart.length === 0;
+    if (!window.fetch) {
+      if (state.cart.length) msg.value = payload().get("nachricht");
+      return; // normales Absenden, Server leitet auf /danke weiter
+    }
     e.preventDefault();
     if (!form.checkValidity()) { show(false, "Bitte fülle Name, E-Mail, Nachricht und die Einwilligung aus."); return; }
     var btn = form.querySelector("button[type=submit]");
@@ -71,11 +114,11 @@
     fetch(form.action, {
       method: "POST",
       headers: { "Accept": "application/json" },
-      body: new URLSearchParams(new FormData(form))
+      body: payload()
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
-      if (res.ok) { form.reset(); cart = []; render(); show(true, "Danke! 🙌 Deine Anfrage ist angekommen. Ich melde mich bald."); }
+      if (res.ok) { done(); show(true, "Danke! 🙌 Deine Anfrage ist angekommen. Ich melde mich bald."); }
       else show(false, res.d.error || "Das hat leider nicht geklappt. Versuch es bitte später nochmal oder schreib mir eine E-Mail.");
     }).catch(function () {
       show(false, "Keine Verbindung. Versuch es bitte später nochmal oder schreib mir eine E-Mail.");

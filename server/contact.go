@@ -63,7 +63,7 @@ func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
 		}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.WriteHeader(status)
-		fmt.Fprintf(w, `<!DOCTYPE html><meta charset="utf-8"><title>Fehler</title><body style="font-family:sans-serif;background:#1C242C;color:#EDE6DC;padding:2rem"><p>%s</p><p><a style="color:#F59E0B" href="/#kontakt">Zurück</a></p>`, htmlEscape(msg))
+		fmt.Fprintf(w, `<!DOCTYPE html><meta charset="utf-8"><title>Fehler</title><body style="font-family:sans-serif;background:#1C242C;color:#EDE6DC;padding:2rem"><p>%s</p><p><a style="color:#F59E0B" href="/kontakt">Zurück</a></p>`, htmlEscape(msg))
 	}
 
 	ip := clientIP(r, c.cfg.TrustProxy)

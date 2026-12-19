@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontakt – KS-Werkstatt.de</title>
+  <meta name="description" content="Schreib KS-Werkstatt.de: 3D-Druck nach Maß, Hausmodelle und Shop-Artikel anfragen.">
+  <meta name="theme-color" content="#1C242C">
+  <meta property="og:title" content="KS-Werkstatt.de">
+  <meta property="og:description" content="Probleme lösen in Kunststoff. Wirklich.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/logo-favicon_dark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="KS-Werkstatt.de Startseite"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="213" height="40"></a>
+    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="/#leistungen">Leistungen</a>
+      <a href="/shop">Shop</a>
+      <a href="/#ablauf">Ablauf</a>
+      <a class="btn" href="/kontakt">Anfrage stellen<span class="cart-count" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <section id="kontakt" class="page-top">
+    <div class="wrap contact">
+      <div class="contact-info">
+        <p class="kicker">Kontakt</p>
+        <h1>Erzähl mir von deinem Problem.</h1>
+        <p class="muted">Ein paar Sätze reichen. Ich melde mich meist innerhalb von zwei Werktagen.</p>
+        <dl>
+          <dt>E-Mail</dt><dd><a href="mailto:info@ks-werkstatt.de">info@ks-werkstatt.de</a></dd>
+        </dl>
+      </div>
+
+      <form class="kontakt" action="/api/kontakt" method="post" novalidate>
+        <div class="cart" hidden>
+          <p class="cart-title">🛒 In deiner Anfrage</p>
+          <ul class="cart-list"></ul>
+          <a class="cart-more" href="/shop">＋ Weitere Produkte</a>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="f-email">E-Mail *</label><input id="f-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="telefon" type="tel" maxlength="50" autocomplete="tel"></div>
+          <div class="field">
+            <label for="f-bereich">Thema</label>
+            <select id="f-bereich" name="bereich">
+              <option>3D-Druck nach Maß</option>
+              <option>Shop-Artikel</option>
+              <option>Hausmodell / Aufsteller</option>
+              <option>Klemmbausteine</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-msg">Nachricht *</label><textarea id="f-msg" name="nachricht" required maxlength="5000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label class="check"><input type="checkbox" name="datenschutz" value="ja" required> <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden (<a href="/datenschutz.html">Datenschutz</a>).</span></label></div>
+        <button class="btn" type="submit">Anfrage senden</button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="160" height="30">
+    <span>© <span id="jahr">2026</span> KS-Werkstatt.de</span>
+    <nav><a href="/kontakt">Kontakt</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
