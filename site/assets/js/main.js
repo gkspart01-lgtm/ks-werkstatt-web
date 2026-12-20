@@ -131,7 +131,7 @@
   if (!form) return;
 
   // Thema aus dem Link übernehmen (z. B. /kontakt?thema=hausmodell)
-  var THEMEN = { hausmodell: "Hausmodell / Aufsteller", shop: "Shop-Artikel", druck: "3D-Druck nach Maß" };
+  var THEMEN = { hausmodell: "Hausmodell / Aufsteller", aufsteller: "Hausmodell / Aufsteller", shop: "Shop-Artikel", druck: "3D-Druck nach Maß" };
   var qt = new URLSearchParams(location.search).get("thema");
   if (qt && THEMEN[qt]) state.fields.bereich = THEMEN[qt];
 

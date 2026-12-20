@@ -337,3 +337,10 @@ textarea { min-height: 150px; resize: vertical; }
 .card-shop { border: 2px solid var(--orange); }
 .card-shop .card-img { margin-top: calc(-1.8rem - 1px); }
 .badge-hot { z-index: 1; background: var(--orange); color: #1C242C; border-color: var(--orange); }
+/* ganze Kachel klickbar */
+.card .more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card:has(.more) { cursor: pointer; }
+.card:has(.more:focus-visible) { border-color: var(--orange); }
+.cards { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
