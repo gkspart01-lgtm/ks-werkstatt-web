@@ -257,3 +257,8 @@ textarea { min-height: 150px; resize: vertical; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: .7rem 0 0; color: var(--grau); }
 .foot-nav { flex-wrap: wrap; }
+
+.thumbs { display: flex; gap: .5rem; padding: .7rem 1.3rem 0; }
+.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; width: 56px; height: 56px; }
+.thumbs button.on { border-color: var(--orange); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }

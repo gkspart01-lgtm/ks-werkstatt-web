@@ -14,6 +14,16 @@
     });
   }
 
+  // Produktbilder umschalten
+  document.querySelectorAll(".thumbs").forEach(function (t) {
+    var main = t.previousElementSibling.querySelector("img.main");
+    t.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      main.src = b.dataset.src; main.alt = b.querySelector("img").alt;
+      t.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    });
+  });
+
   // Anfrage (Produkte + Formularfelder) bleibt beim Seitenwechsel erhalten.
   // Gespeichert wird nur im Browser (sessionStorage), bis der Tab geschlossen wird.
   var KEY = "ksw-anfrage";
