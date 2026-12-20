@@ -64,7 +64,9 @@
     imgs.forEach(function (im, i) {
       im.addEventListener("click", function () {
         if (!lb || !lb.showModal) { window.open(im.dataset.full || im.src, "_blank"); return; }
-        lbImgs = imgs; lbShow(i); lb.showModal();
+        var grp = sl.closest(".lb-group");
+        lbImgs = grp ? Array.prototype.slice.call(grp.querySelectorAll(".track img")) : imgs;
+        lbShow(lbImgs.indexOf(im)); lb.showModal();
       });
     });
   });
