@@ -238,3 +238,6 @@ textarea { min-height: 150px; resize: vertical; }
   body:has(.mobile-cta) { padding-bottom: 5rem; }
   .cart-bar { display: none !important; }
 }
+
+.product-img { position: relative; }
+.viz { position: absolute; top: .7rem; left: .7rem; z-index: 1; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: rgba(28,36,44,.75); color: #EDE6DC; }
