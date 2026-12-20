@@ -25,8 +25,10 @@
 
   function renderCount() {
     document.querySelectorAll(".cart-count").forEach(function (el) {
-      el.hidden = state.cart.length === 0;
-      el.textContent = state.cart.length;
+      var n = state.cart.length;
+      el.hidden = n === 0;
+      el.style.display = n ? "" : "none";
+      el.textContent = n ? String(n) : "";
     });
     document.querySelectorAll(".cart-bar").forEach(function (el) {
       el.hidden = state.cart.length === 0;

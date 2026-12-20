@@ -88,7 +88,9 @@ func serveFile(w http.ResponseWriter, r *http.Request, fp string, status int) {
 		return
 	}
 
-	if strings.HasSuffix(fp, ".html") {
+	// HTML, CSS und JS immer neu prüfen lassen (ETag/Last-Modified),
+	// damit nach einem Inhalts-Update nichts Altes aus dem Cache kommt.
+	if ext := filepath.Ext(fp); ext == ".html" || ext == ".css" || ext == ".js" {
 		w.Header().Set("Cache-Control", "no-cache")
 	} else {
 		w.Header().Set("Cache-Control", "public, max-age=86400")
