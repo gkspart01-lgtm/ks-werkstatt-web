@@ -45,10 +45,13 @@
       </div>
       <div class="products">
         <article class="product">
-          <div class="product-img"><img class="main" src="/assets/img/shop/kaktus-2.jpg" alt="Roter Kaktus-Haken in Nahaufnahme" width="800" height="800" loading="lazy"></div>
-          <div class="thumbs">
-            <button type="button" class="on" data-src="/assets/img/shop/kaktus-2.jpg"><img src="/assets/img/shop/kaktus-2-t.jpg" alt="Roter Kaktus-Haken in Nahaufnahme" width="160" height="160"></button>
-            <button type="button" data-src="/assets/img/shop/kaktus-1.jpg"><img src="/assets/img/shop/kaktus-1-t.jpg" alt="Im Einsatz an der Garderobe" width="160" height="160"></button>
+          <div class="product-img slider">
+            <div class="track">
+              <img src="/assets/img/shop/kaktus-2.jpg" data-full="/assets/img/shop/kaktus-2-l.jpg" alt="Grüner und gelber Kaktus-Haken mit Jacken an der Wand" width="679" height="900" loading="lazy">
+              <img src="/assets/img/shop/kaktus-1.jpg" data-full="/assets/img/shop/kaktus-1-l.jpg" alt="Roter Kaktus-Haken in Nahaufnahme" width="765" height="900" loading="lazy">
+            </div>
+            <button type="button" class="sl-prev" aria-label="Vorheriges Bild">‹</button><button type="button" class="sl-next" aria-label="Nächstes Bild">›</button>
+            <div class="dots"></div><span class="zoom-hint">🔍 Antippen zum Vergrößern</span>
           </div>
           <div class="product-body">
             <h3>🌵 Kaktus-Garderobenhaken</h3>
@@ -60,11 +63,14 @@
           </div>
         </article>
         <article class="product">
-          <div class="product-img"><img class="main" src="/assets/img/shop/magnete-1.jpg" alt="Bunte Block-Magnete am Kühlschrank mit Einkaufszettel" width="763" height="800" loading="lazy"></div>
-          <div class="thumbs">
-            <button type="button" class="on" data-src="/assets/img/shop/magnete-1.jpg"><img src="/assets/img/shop/magnete-1-t.jpg" alt="Am Kühlschrank" width="153" height="160"></button>
-            <button type="button" data-src="/assets/img/shop/magnete-2.jpg"><img src="/assets/img/shop/magnete-2-t.jpg" alt="Alle Formen" width="160" height="160"></button>
-            <button type="button" data-src="/assets/img/shop/magnete-3.jpg"><img src="/assets/img/shop/magnete-3-t.jpg" alt="Auf dunkler Fläche" width="153" height="160"></button>
+          <div class="product-img slider">
+            <div class="track">
+              <img src="/assets/img/shop/magnete-1.jpg" data-full="/assets/img/shop/magnete-1-l.jpg" alt="Bunte Block-Magnete am Kühlschrank mit Einkaufszettel" width="858" height="900" loading="lazy">
+              <img src="/assets/img/shop/magnete-2.jpg" data-full="/assets/img/shop/magnete-2-l.jpg" alt="Alle Block-Magnete auf weißem Grund" width="900" height="900" loading="lazy">
+              <img src="/assets/img/shop/magnete-3.jpg" data-full="/assets/img/shop/magnete-3-l.jpg" alt="Block-Magnete auf dunkler Fläche" width="858" height="900" loading="lazy">
+            </div>
+            <button type="button" class="sl-prev" aria-label="Vorheriges Bild">‹</button><button type="button" class="sl-next" aria-label="Nächstes Bild">›</button>
+            <div class="dots"></div><span class="zoom-hint">🔍 Antippen zum Vergrößern</span>
           </div>
           <div class="product-body">
             <h3>🧲 Bunte Block-Magnete</h3>
@@ -91,6 +97,13 @@
   </div>
 </footer>
 
+<dialog class="lightbox" aria-label="Bildansicht">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Schließen">✕</button>
+  <button type="button" class="lb-prev" aria-label="Vorheriges Bild">‹</button>
+  <button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>
+  <span class="lb-count"></span>
+</dialog>
 <a class="mobile-cta btn" href="/kontakt">✉️ Anfrage stellen<span class="cart-count" hidden></span></a>
 <script src="/assets/js/main.js" defer></script>
 </body>
