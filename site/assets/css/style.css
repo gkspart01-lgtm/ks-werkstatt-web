@@ -242,3 +242,18 @@ textarea { min-height: 150px; resize: vertical; }
 .product-img { position: relative; }
 .viz { position: absolute; top: .7rem; left: .7rem; z-index: 1; font-size: .72rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: rgba(28,36,44,.75); color: #EDE6DC; }
 .btn.added:hover { background: transparent; color: var(--orange-hell); }
+
+/* Vertrauenssignale */
+.trust { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: .9rem; font-weight: 600; color: var(--grau); }
+.trust li { padding: .3rem .7rem; border: 1px solid rgba(156,163,175,.2); border-radius: 999px; }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.25rem; align-items: start; }
+@media (max-width: 820px) { .faq { grid-template-columns: 1fr; } }
+.faq details { background: var(--bg); border: 1px solid rgba(156,163,175,.16); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--orange); font-weight: 800; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: .7rem 0 0; color: var(--grau); }
+.foot-nav { flex-wrap: wrap; }
