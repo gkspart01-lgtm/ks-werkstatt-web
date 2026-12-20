@@ -316,10 +316,14 @@ textarea { min-height: 150px; resize: vertical; }
 .lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; color: var(--grau); font-weight: 600; }
 
 /* Hausmodelle */
-.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.25rem; }
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
 .feature-ico { font-size: 2rem; line-height: 1; margin-bottom: .8rem; }
 .feature p { margin: 0; }
 .house-hero { width: min(100%, 460px); }
 .more { margin-top: auto; padding-top: 1rem; font-weight: 700; text-decoration: none; }
 .small { font-size: .9rem; margin-top: 1.2rem; }
 .section-head .kicker { color: var(--accent-ink); font-size: .78rem; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; gap: 2rem; } }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.checks li { padding: .8rem 1rem; background: var(--card); border: 1px solid rgba(var(--line-rgb),.16); border-radius: 10px; font-weight: 600; }
