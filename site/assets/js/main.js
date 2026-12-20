@@ -109,7 +109,27 @@
     }
     sl.querySelector(".sl-prev").addEventListener("click", function () { go(cur() - 1); });
     sl.querySelector(".sl-next").addEventListener("click", function () { go(cur() + 1); });
-    track.addEventListener("scroll", mark, { passive: true });
+    // kleine Vorschaubilder unter der Galerie
+    var thumbs = null;
+    if (imgs.length > 1) {
+      thumbs = document.createElement("div");
+      thumbs.className = "thumbs";
+      imgs.forEach(function (im, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "Bild " + (i + 1) + " zeigen");
+        var t = document.createElement("img"); t.src = im.src; t.alt = ""; t.loading = "lazy";
+        b.appendChild(t);
+        b.addEventListener("click", function () { go(i); });
+        thumbs.appendChild(b);
+      });
+      sl.insertAdjacentElement("afterend", thumbs);
+    }
+    var mark0 = mark;
+    mark = function () {
+      mark0();
+      if (thumbs) Array.prototype.forEach.call(thumbs.children, function (b, i) { b.classList.toggle("on", i === cur()); });
+    };
+    track.addEventListener("scroll", function () { mark(); }, { passive: true });
     mark();
     imgs.forEach(function (im, i) {
       im.addEventListener("click", function () {
@@ -119,6 +139,13 @@
         lbShow(lbImgs.indexOf(im)); lb.showModal();
       });
     });
+  });
+
+  // Ganze Kachel klickbar (zusätzlich zum CSS-Trick)
+  document.querySelectorAll(".card").forEach(function (c) {
+    var a = c.querySelector("a.more");
+    if (!a) return;
+    c.addEventListener("click", function (e) { if (!e.target.closest("a")) location.href = a.href; });
   });
 
   // Anfrage (Produkte + Formularfelder) bleibt beim Seitenwechsel erhalten.
