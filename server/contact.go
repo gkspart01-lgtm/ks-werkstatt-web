@@ -34,14 +34,22 @@ var topics = map[string]bool{
 type contact struct {
 	cfg     config
 	limiter *limiter
+	// copies begrenzt die Kopien an Absender insgesamt, damit das Formular
+	// nicht als Spam-Schleuder an fremde Adressen taugt.
+	copies *limiter
 }
 
 func newContact(cfg config) *contact {
-	return &contact{cfg: cfg, limiter: newLimiter(cfg.ContactLimit, cfg.ContactWindow)}
+	return &contact{
+		cfg:     cfg,
+		limiter: newLimiter(cfg.ContactLimit, cfg.ContactWindow),
+		copies:  newLimiter(30, 24*time.Hour),
+	}
 }
 
 type inquiry struct {
 	Name, Email, Phone, Topic, Message, IP string
+	Copy                                   bool
 }
 
 func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
@@ -93,6 +101,7 @@ func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
 		Topic:   oneLine(r.PostFormValue("bereich")),
 		Message: strings.TrimSpace(strings.ReplaceAll(r.PostFormValue("nachricht"), "\r\n", "\n")),
 		IP:      ip,
+		Copy:    r.PostFormValue("kopie") == "ja",
 	}
 	if !topics[in.Topic] {
 		in.Topic = "Sonstiges"
@@ -122,6 +131,16 @@ func (c *contact) handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	slog.Info("kontakt: anfrage versendet", "thema", in.Topic)
+
+	// Kopie an den Absender: nur auf Wunsch, global begrenzt. Scheitert sie,
+	// gilt die Anfrage trotzdem als gesendet.
+	if in.Copy {
+		if !c.copies.allow("all") {
+			slog.Warn("kontakt: tageslimit für kopien erreicht")
+		} else if err := c.sendCopy(r.Context(), in); err != nil {
+			slog.Error("kontakt: kopie fehlgeschlagen", "err", err)
+		}
+	}
 	reply(http.StatusOK, "")
 }
 
@@ -139,15 +158,34 @@ func htmlEscape(s string) string {
 	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;").Replace(s)
 }
 
-func (c *contact) buildMessage(in inquiry) []byte {
-	var body bytes.Buffer
-	fmt.Fprintf(&body, "Neue Anfrage über KS-Werkstatt.de\n\n")
-	fmt.Fprintf(&body, "Name:    %s\nE-Mail:  %s\nTelefon: %s\nThema:   %s\n\n", in.Name, in.Email, in.Phone, in.Topic)
-	fmt.Fprintf(&body, "Nachricht:\n%s\n\n--\nGesendet am %s\n", in.Message, time.Now().Format("02.01.2006 15:04"))
+func (c *contact) details(in inquiry) string {
+	return fmt.Sprintf("Name:    %s\nE-Mail:  %s\nTelefon: %s\nThema:   %s\n\nNachricht:\n%s\n", in.Name, in.Email, in.Phone, in.Topic, in.Message)
+}
 
+func (c *contact) buildMessage(in inquiry) []byte {
+	body := "Neue Anfrage über KS-Werkstatt.de\n\n" + c.details(in) +
+		"\n--\nGesendet am " + time.Now().Format("02.01.2006 15:04") + "\n"
+	if in.Copy {
+		body += "Der Absender hat eine Kopie angefordert.\n"
+	}
+	return c.compose(c.cfg.MailTo, (&mail.Address{Name: in.Name, Address: in.Email}).String(),
+		"[Anfrage] "+in.Topic+" – "+in.Name, body)
+}
+
+func (c *contact) buildCopy(in inquiry) []byte {
+	body := "Hallo " + in.Name + ",\n\ndanke für deine Anfrage bei KS-Werkstatt.de. Hier ist deine Kopie. " +
+		"Ich melde mich meist innerhalb von zwei Werktagen.\n\n" + c.details(in) +
+		"\n--\nKS-Werkstatt.de, Falko Thomale, Striegistal\n" +
+		"Du hast diese Mail bekommen, weil im Kontaktformular auf ks-werkstatt.de eine Kopie an diese Adresse angefordert wurde. " +
+		"Warst du das nicht, kannst du sie einfach ignorieren.\n"
+	return c.compose((&mail.Address{Name: in.Name, Address: in.Email}).String(), c.cfg.MailTo,
+		"Deine Anfrage bei KS-Werkstatt.de: "+in.Topic, body)
+}
+
+func (c *contact) compose(to, replyTo, subject, body string) []byte {
 	var qp bytes.Buffer
 	enc := quotedprintable.NewWriter(&qp)
-	enc.Write([]byte(strings.ReplaceAll(body.String(), "\n", "\r\n")))
+	enc.Write([]byte(strings.ReplaceAll(body, "\n", "\r\n")))
 	enc.Close()
 
 	idb := make([]byte, 12)
@@ -161,42 +199,60 @@ func (c *contact) buildMessage(in inquiry) []byte {
 
 	from := c.cfg.MailFrom
 	if a, err := mail.ParseAddress(from); err == nil {
-		from = (&mail.Address{Name: "KS-Werkstatt.de Kontaktformular", Address: a.Address}).String()
+		from = (&mail.Address{Name: "KS-Werkstatt.de", Address: a.Address}).String()
 	}
 
 	var m bytes.Buffer
 	h := func(k, v string) { fmt.Fprintf(&m, "%s: %s\r\n", k, v) }
 	h("From", from)
-	h("To", c.cfg.MailTo)
-	h("Reply-To", (&mail.Address{Name: in.Name, Address: in.Email}).String())
-	h("Subject", mime.QEncoding.Encode("utf-8", "[Anfrage] "+in.Topic+" – "+in.Name))
+	h("To", to)
+	if replyTo != "" {
+		h("Reply-To", replyTo)
+	}
+	h("Subject", mime.QEncoding.Encode("utf-8", subject))
 	h("Date", time.Now().Format(time.RFC1123Z))
 	h("Message-ID", "<"+hex.EncodeToString(idb)+"@"+domain+">")
 	h("MIME-Version", "1.0")
 	h("Content-Type", "text/plain; charset=utf-8")
 	h("Content-Transfer-Encoding", "quoted-printable")
+	h("Auto-Submitted", "auto-generated")
 	m.WriteString("\r\n")
 	m.Write(qp.Bytes())
 	return m.Bytes()
 }
 
 func (c *contact) send(ctx context.Context, in inquiry) error {
-	msg := c.buildMessage(in)
 	if c.cfg.SMTPHost == "" {
 		slog.Info("kontakt: TESTMODUS, keine Mail versendet",
-			"name", in.Name, "email", in.Email, "telefon", in.Phone, "thema", in.Topic, "nachricht", in.Message)
+			"name", in.Name, "email", in.Email, "telefon", in.Phone, "thema", in.Topic, "nachricht", in.Message, "kopie", in.Copy)
 		return nil
 	}
 	if c.cfg.MailFrom == "" || c.cfg.MailTo == "" {
 		return errors.New("MAIL_FROM oder MAIL_TO nicht gesetzt")
 	}
-	fromAddr, err := mail.ParseAddress(c.cfg.MailFrom)
-	if err != nil {
-		return fmt.Errorf("MAIL_FROM: %w", err)
-	}
 	toList, err := mail.ParseAddressList(c.cfg.MailTo)
 	if err != nil {
 		return fmt.Errorf("MAIL_TO: %w", err)
+	}
+	rcpts := make([]string, len(toList))
+	for i, t := range toList {
+		rcpts[i] = t.Address
+	}
+	return c.deliver(ctx, rcpts, c.buildMessage(in))
+}
+
+func (c *contact) sendCopy(ctx context.Context, in inquiry) error {
+	if c.cfg.SMTPHost == "" {
+		slog.Info("kontakt: TESTMODUS, keine Kopie versendet", "an", in.Email)
+		return nil
+	}
+	return c.deliver(ctx, []string{in.Email}, c.buildCopy(in))
+}
+
+func (c *contact) deliver(ctx context.Context, rcpts []string, msg []byte) error {
+	fromAddr, err := mail.ParseAddress(c.cfg.MailFrom)
+	if err != nil {
+		return fmt.Errorf("MAIL_FROM: %w", err)
 	}
 
 	hostPort := net.JoinHostPort(c.cfg.SMTPHost, strconv.Itoa(c.cfg.SMTPPort))
@@ -237,8 +293,8 @@ func (c *contact) send(ctx context.Context, in inquiry) error {
 	if err := cl.Mail(fromAddr.Address); err != nil {
 		return err
 	}
-	for _, t := range toList {
-		if err := cl.Rcpt(t.Address); err != nil {
+	for _, t := range rcpts {
+		if err := cl.Rcpt(t); err != nil {
 			return err
 		}
 	}

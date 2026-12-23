@@ -158,3 +158,18 @@ func TestWebhookSignature(t *testing.T) {
 		t.Fatalf("invalid: %d", rec.Code)
 	}
 }
+
+func TestCopyMessage(t *testing.T) {
+	c := newContact(config{MailFrom: "web@ks-werkstatt.de", MailTo: "info@ks-werkstatt.de"})
+	in := inquiry{Name: "Max", Email: "max@example.org", Topic: "Sonstiges", Message: "Hallo", Copy: true}
+	msg := string(c.buildCopy(in))
+	head := msg[:strings.Index(msg, "\r\n\r\n")]
+	for _, want := range []string{"To: \"Max\" <max@example.org>", "Reply-To: info@ks-werkstatt.de", "Auto-Submitted: auto-generated"} {
+		if !strings.Contains(head, want) {
+			t.Fatalf("missing %q in\n%s", want, head)
+		}
+	}
+	if !strings.Contains(string(c.buildMessage(in)), "Kopie angefordert") {
+		t.Fatal("hint for owner missing")
+	}
+}
