@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=16">
+  <link rel="stylesheet" href="/assets/css/style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -24,12 +24,12 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="KS-Werkstatt.de Startseite"><picture><source srcset="/assets/img/logo-horizontal_light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="213" height="40"></picture></a>
     <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav" id="nav">
       <a href="/#leistungen">Leistungen</a>
       <a href="/shop">Shop</a>
-      <a href="/#ueber">Über mich</a>
+      <a href="/ueber-mich">Über mich</a>
       <a href="/#faq">FAQ</a>
       <a class="btn" href="/kontakt">Anfrage stellen<span class="cart-count" hidden></span></a>
     </nav>
@@ -42,7 +42,7 @@
       <div>
         <p class="kicker">Aufsteller</p>
         <h1>Dein Logo zum Hinstellen. 🪧</h1>
-        <p class="lead">Aufsteller, Schilder und Logos in 3D: für die Theke, den Messestand, das Schaufenster oder die nächste Feier.</p>
+        <p class="lead">Tischaufsteller für deine Feier, Schilder und Logos in 3D: für die Hochzeitstafel, die Theke, den Messestand oder das Schaufenster.</p>
         <div class="cta">
           <a class="btn" href="/kontakt?thema=aufsteller">Aufsteller anfragen</a>
           <a class="btn btn-ghost" href="/#leistungen">Andere Leistungen</a>
@@ -52,16 +52,28 @@
     </div>
   </section>
 
+  <section id="beispiele">
+    <div class="wrap">
+      <p class="kicker">Beispiele</p>
+      <div class="product-img slider example">
+        <div class="track"><img src="/assets/img/aufsteller/tisch-1.jpg" data-full="/assets/img/aufsteller/tisch-1-l.jpg" alt="Beispiel: Tischaufsteller mit Strichmännchen-Familien, Tischnummer und Namensschild auf einer Hochzeitstafel" width="900" height="600" loading="lazy"><img src="/assets/img/aufsteller/tisch-2.jpg" data-full="/assets/img/aufsteller/tisch-2-l.jpg" alt="Beispiel: Tischaufsteller mit werdenden Eltern und Namensschild „Anna & Max“" width="864" height="548" loading="lazy"><img src="/assets/img/aufsteller/tisch-3.jpg" data-full="/assets/img/aufsteller/tisch-3-l.jpg" alt="Beispiel: schwarzer Aufsteller mit Brautpaar, Datum und Namen auf dem Sockel" width="864" height="486" loading="lazy"></div>
+        <button type="button" class="sl-prev" aria-label="Vorheriges Bild">‹</button><button type="button" class="sl-next" aria-label="Nächstes Bild">›</button>
+        <div class="dots"></div><span class="viz">Beispielbild</span><span class="zoom-hint">🔍 Vergrößern</span>
+      </div>
+    </div>
+  </section>
+
   <section class="section-alt">
     <div class="wrap">
       <p class="kicker">Möglichkeiten</p>
       <div class="features">
+        <article class="card feature"><span class="feature-ico">💍</span><h3>Tischaufsteller für Feiern</h3><p class="muted">Für Hochzeit, Taufe oder Geburtstag: Brautpaar, Familie oder werdende Eltern als Figuren, dazu Namen, Datum oder Tischnummer.</p></article>
         <article class="card feature"><span class="feature-ico">🪧</span><h3>Aufsteller</h3><p class="muted">Freistehend für Theke, Schreibtisch oder Schaufenster.</p></article>
         <article class="card feature"><span class="feature-ico">🏷️</span><h3>Schilder</h3><p class="muted">Türschilder, Hausnummern oder Hinweisschilder.</p></article>
         <article class="card feature"><span class="feature-ico">✨</span><h3>Logos in 3D</h3><p class="muted">Dein Firmen- oder Vereinslogo als plastisches Objekt.</p></article>
         <article class="card feature"><span class="feature-ico">🎨</span><h3>Mehrere Farben</h3><p class="muted">Schrift und Hintergrund farblich abgesetzt.</p></article>
       </div>
-      <p class="muted small">🚧 Diese Seite füllen wir demnächst mit Beispielen und weiteren Infos.</p>
+      <p class="muted small">Weitere Beispiele folgen. Deine Idee ist nicht dabei? Frag einfach an.</p>
     </div>
   </section>
 </main>
@@ -70,12 +82,19 @@
   <div class="wrap">
     <picture><source srcset="/assets/img/logo-horizontal_light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="160" height="30"></picture>
     <span>© <span id="jahr">2026</span> KS-Werkstatt.de</span>
-    <nav class="foot-nav"><a href="/#leistungen">Leistungen</a><a href="/3d-druck">3D-Druck</a><a href="/hausmodelle">Hausmodelle</a><a href="/aufsteller">Aufsteller</a><a href="/shop">Shop</a><a href="/#ueber">Über mich</a><a href="/#faq">FAQ</a><a href="/kontakt">Kontakt</a></nav>
+    <nav class="foot-nav"><a href="/#leistungen">Leistungen</a><a href="/3d-druck">3D-Druck</a><a href="/hausmodelle">Hausmodelle</a><a href="/aufsteller">Aufsteller</a><a href="/shop">Shop</a><a href="/ueber-mich">Über mich</a><a href="/#faq">FAQ</a><a href="/kontakt">Kontakt</a></nav>
     <nav><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
 
+<dialog class="lightbox" aria-label="Bildansicht">
+  <img alt="">
+  <button type="button" class="lb-close" aria-label="Schließen">✕</button>
+  <button type="button" class="lb-prev" aria-label="Vorheriges Bild">‹</button>
+  <button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>
+  <span class="lb-count"></span>
+</dialog>
 <a class="mobile-cta btn" href="/kontakt">✉️ Anfrage stellen<span class="cart-count" hidden></span></a>
-<script src="/assets/js/main.js?v=16" defer></script>
+<script src="/assets/js/main.js?v=17" defer></script>
 </body>
 </html>
