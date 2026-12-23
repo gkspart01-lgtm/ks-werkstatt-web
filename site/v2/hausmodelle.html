@@ -4,14 +4,11 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hausmodelle – KS-Werkstatt.de</title>
-  <meta name="description" content="Dein Haus als 3D-gedrucktes Modell: Etagen und Dach abnehmbar, verschiedene Putze, Bodenbeläge, Einfahrt, Gelände und Stützmauern.">
+  <title>Hausmodelle · KS-Werkstatt.de</title>
+  <meta name="description" content="Dein Haus als 3D-gedrucktes Modell: Etagen und Dach abnehmbar, Putze, Bodenbeläge, Einfahrt, Gelände und Stützmauern.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1C242C" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="KS-Werkstatt.de">
-  <meta property="og:description" content="Probleme lösen in Kunststoff. Wirklich.">
-  <meta property="og:type" content="website">
   <link rel="icon" href="/assets/img/logo-favicon_dark.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -20,114 +17,94 @@
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-
 <header class="site-header">
-  <div class="wrap">
+  <div class="container">
     <a class="brand" href="/v2/" aria-label="KS-Werkstatt.de Startseite"><picture><source srcset="/assets/img/logo-horizontal_light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="213" height="40"></picture></a>
-    <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Hauptmenü">
       <a href="/v2/#leistungen">Leistungen</a>
       <a href="/v2/shop">Shop</a>
+      <a href="/v2/hausmodelle" aria-current="page">Hausmodelle</a>
       <a href="/v2/#ueber">Über mich</a>
-      <a href="/v2/#faq">FAQ</a>
-      <a class="btn" href="/v2/kontakt">Anfrage stellen<span class="cart-count" hidden></span></a>
+      <a href="/v2/#fragen">FAQ</a>
     </nav>
+    <a class="btn btn-small header-cta" href="/v2/kontakt">Anfrage <span class="cart-count" hidden></span></a>
+    <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="inhalt">
-  <section class="hero page-top">
-    <div class="wrap">
+  <section class="page-hero has-visual" aria-labelledby="h">
+    <div class="container">
       <div>
-        <p class="kicker">Hausmodelle</p>
-        <h1>Dein Haus als 3D-Modell. 🏠</h1>
-        <p class="lead">Ob Eigenheim, Elternhaus oder Neubau: Ich drucke dein Haus im Maßstab, mit abnehmbaren Etagen, echtem Gelände und in deinen Farben.</p>
-        <div class="cta">
-          <a class="btn" href="/v2/kontakt?thema=hausmodell">Hausmodell anfragen</a>
-          <a class="btn btn-ghost" href="#moeglichkeiten">Was alles geht</a>
-        </div>
+        <h1 id="h">Dein Haus als 3D-Modell.</h1>
+        <p class="lead">Im Maßstab, mit abnehmbaren Etagen, echtem Gelände und in deinen Farben.</p>
+        <div class="actions"><a class="btn" href="/v2/kontakt?thema=hausmodell">Hausmodell anfragen</a></div>
       </div>
-      <img class="hero-mark house-hero" src="/assets/img/hausmodell-explosion.svg" alt="Hausmodell mit abgehobenem Dach und Obergeschoss, Gelände, Einfahrt und Stützmauer" width="400" height="300">
+      <img class="visual" src="/assets/img/hausmodell-explosion.svg" alt="Hausmodell mit abgehobenem Dach und Obergeschoss, Gelände, Einfahrt und Stützmauer" width="400" height="300">
     </div>
   </section>
 
-  <section id="beispiele">
-    <div class="wrap">
-      <p class="kicker">Beispiele</p>
-      <div class="product-img slider example">
-        <div class="track"><img src="/assets/img/haus/beispiel-1.jpg" data-full="/assets/img/haus/beispiel-1-l.jpg" alt="Beispiel: Hausmodell mit abgenommenem Dach, Innenwänden, Garage, Einfahrt und Stützmauern" width="900" height="600" loading="lazy"><img src="/assets/img/haus/beispiel-2.jpg" data-full="/assets/img/haus/beispiel-2-l.jpg" alt="Beispiel: Hausmodell in Hanglage mit Treppen, Stützmauern, Innenräumen und abgenommenem Dach" width="900" height="506" loading="lazy"></div>
-        <button type="button" class="sl-prev" aria-label="Vorheriges Bild">‹</button><button type="button" class="sl-next" aria-label="Nächstes Bild">›</button>
-        <div class="dots"></div><span class="viz">Beispielbild</span><span class="zoom-hint">🔍 Vergrößern</span>
+  <section class="section band" aria-labelledby="bsp-h">
+    <div class="container">
+      <div class="head"><h2 id="bsp-h">So kann es aussehen.</h2></div>
+      <div class="gallery">
+        <div class="slider"><div class="track"><img src="/assets/img/haus/beispiel-1.jpg" data-full="/assets/img/haus/beispiel-1-l.jpg" alt="Beispiel: Hausmodell mit abgenommenem Dach, Innenwänden, Garage, Einfahrt und Stützmauern" width="900" height="600" loading="lazy"><img src="/assets/img/haus/beispiel-2.jpg" data-full="/assets/img/haus/beispiel-2-l.jpg" alt="Beispiel: Hausmodell in Hanglage mit Treppen, Stützmauern, Innenräumen und abgenommenem Dach" width="900" height="506" loading="lazy"></div>
+          <button type="button" class="sl-prev" aria-label="Vorheriges Bild">‹</button><button type="button" class="sl-next" aria-label="Nächstes Bild">›</button><div class="dots"></div><span class="viz">Beispielbild</span></div>
       </div>
     </div>
   </section>
 
-  <section id="moeglichkeiten" class="section-alt">
-    <div class="wrap">
-      <p class="kicker">Möglichkeiten</p>
-      <div class="features">
-        <article class="card feature"><span class="feature-ico">🏗️</span><h3>Etagen und Dach abnehmbar</h3><p class="muted">Jede Etage lässt sich einzeln abnehmen. So siehst du die Räume von oben.</p></article>
-        <article class="card feature"><span class="feature-ico">🧱</span><h3>Verschiedene Putze und Bodenbeläge</h3><p class="muted">Glatter Putz, Rauputz oder Klinker außen, Parkett, Fliesen oder Teppich innen.</p></article>
-        <article class="card feature"><span class="feature-ico">🚗</span><h3>Einfahrt und Gelände</h3><p class="muted">Auf Wunsch mit Einfahrt, Wegen, Rasen und Höhenunterschieden im Gelände.</p></article>
-        <article class="card feature"><span class="feature-ico">🎨</span><h3>Mehrere Farben</h3><p class="muted">Haus, Dach und Gelände in verschiedenen Farben, passend zum Original.</p></article>
-        <article class="card feature"><span class="feature-ico">🪨</span><h3>Stützmauern</h3><p class="muted">Hanglage? Stützmauern und Terrassen werden mitmodelliert.</p></article>
-        <article class="card feature"><span class="feature-ico">🛋️</span><h3>Innenleben</h3><p class="muted">Innenwände und Möbel in den abnehmbaren Etagen.</p></article>
-        <article class="card feature"><span class="feature-ico">🌳</span><h3>Extras</h3><p class="muted">Garage, Carport, Zaun, Bäume, Pool oder Solaranlage.</p></article>
-        <article class="card feature"><span class="feature-ico">🪵</span><h3>Sockel</h3><p class="muted">3D-gedruckt oder aus Holz, mit 3D-Schriftzug.</p></article>
-        <article class="card feature"><span class="feature-ico">🔁</span><h3>Umbau-Varianten</h3><p class="muted">Anbau oder Gaube als austauschbares Teil, zum Vergleichen vor dem Bau.</p></article>
-        <article class="card feature card-soon"><span class="badge">🚧 Demnächst</span><span class="feature-ico">💡</span><h3>LED-Beleuchtung</h3><p class="muted">Licht in den Fenstern oder im Garten.</p></article>
-      </div>
+  <section class="section" aria-labelledby="mog-h">
+    <div class="container split-rows">
+      <div class="head"><h2 id="mog-h">Was alles geht.</h2><p>Such dir aus, was dein Modell haben soll.</p></div>
+      <dl class="facts">
+        <div><dt>Etagen und Dach</dt><dd>Jede Etage lässt sich einzeln abnehmen. So siehst du die Räume von oben.</dd></div>
+        <div><dt>Putze und Böden</dt><dd>Glatter Putz, Rauputz oder Klinker außen, Parkett, Fliesen oder Teppich innen.</dd></div>
+        <div><dt>Einfahrt und Gelände</dt><dd>Auf Wunsch mit Einfahrt, Wegen, Rasen und Höhenunterschieden.</dd></div>
+        <div><dt>Farben</dt><dd>Haus, Dach und Gelände in verschiedenen Farben, passend zum Original.</dd></div>
+        <div><dt>Stützmauern</dt><dd>Hanglage? Stützmauern und Terrassen werden mitmodelliert.</dd></div>
+        <div><dt>Innenleben</dt><dd>Innenwände und Möbel in den abnehmbaren Etagen.</dd></div>
+        <div><dt>Extras</dt><dd>Garage, Carport, Zaun, Bäume, Pool oder Solaranlage.</dd></div>
+        <div><dt>Sockel</dt><dd>3D-gedruckt oder aus Holz, mit 3D-Schriftzug.</dd></div>
+        <div><dt>Umbau-Varianten</dt><dd>Anbau oder Gaube als austauschbares Teil, zum Vergleichen vor dem Bau.</dd></div>
+        <div><dt>LED-Beleuchtung <span class="soon-tag">Demnächst</span></dt><dd>Licht in den Fenstern oder im Garten.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="two-col">
-        <div>
-          <p class="kicker">Grundlage</p>
-          <h2>Was ich von dir brauche.</h2>
-          <ul class="checks">
-            <li>📐 Bauplan oder Grundriss, falls vorhanden</li>
-            <li>📷 Sonst reichen Fotos von allen Seiten</li>
-            <li>📏 Maßstab frei wählbar, z. B. 1:100 oder 1:200</li>
-          </ul>
-        </div>
-        <div>
-          <p class="kicker">Anlässe</p>
-          <h2>Wofür so ein Modell?</h2>
-          <ul class="checks">
-            <li>🎉 Geschenk zum Richtfest oder Einzug</li>
-            <li>📊 Präsentationsmodell für Architekten und Bauträger</li>
-          </ul>
-        </div>
-      </div>
+  <section class="section band" aria-label="Grundlage und Anlässe">
+    <div class="container lists">
+      <div><h2>Was ich brauche.</h2><ul class="checks">
+        <li>Bauplan oder Grundriss, falls vorhanden</li><li>Sonst reichen Fotos von allen Seiten</li><li>Maßstab frei wählbar, z.&nbsp;B. 1:100 oder 1:200</li></ul></div>
+      <div><h2>Wofür?</h2><ul class="checks">
+        <li>Geschenk zum Richtfest oder Einzug</li><li>Präsentationsmodell für Architekten und Bauträger</li></ul></div>
     </div>
   </section>
 
-  <section class="section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Anfrage</p>
-        <h2>Erzähl mir von deinem Haus.</h2>
-        <p>Schick mir, was du hast, und sag mir, welche der Möglichkeiten dir gefallen. Ich melde mich mit einem unverbindlichen Angebot.</p>
-      </div>
-      <p class="cta-row"><a class="btn" href="/v2/kontakt?thema=hausmodell">Hausmodell anfragen</a> <a class="btn btn-ghost" href="/v2/#leistungen">Andere Leistungen</a></p>
-      <p class="muted small">Auch Aufsteller, Schilder und Logos in 3D sind möglich, <a href="/v2/aufsteller">mehr dazu hier</a>.</p>
+  <section class="section close" aria-labelledby="close-h">
+    <div class="container">
+      <div><h2 id="close-h">Erzähl mir von deinem Haus.</h2><p>Schick mir, was du hast, und sag mir, was dir gefällt. Ich melde mich mit einem unverbindlichen Angebot.</p></div>
+      <div class="actions"><a class="btn" href="/v2/kontakt?thema=hausmodell">Anfrage stellen</a><a class="mail" href="mailto:info@ks-werkstatt.de">info@ks-werkstatt.de</a></div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">
-    <picture><source srcset="/assets/img/logo-horizontal_light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="160" height="30"></picture>
-    <span>© <span id="jahr">2026</span> KS-Werkstatt.de</span>
-    <nav class="foot-nav"><a href="/v2/#leistungen">Leistungen</a><a href="/v2/3d-druck">3D-Druck</a><a href="/v2/hausmodelle">Hausmodelle</a><a href="/v2/aufsteller">Aufsteller</a><a href="/v2/shop">Shop</a><a href="/v2/#ueber">Über mich</a><a href="/v2/#faq">FAQ</a><a href="/v2/kontakt">Kontakt</a></nav>
-    <nav><a href="/v2/impressum.html">Impressum</a><a href="/v2/datenschutz.html">Datenschutz</a></nav>
+  <div class="container">
+    <div class="colophon">
+      <div class="about-line"><picture><source srcset="/assets/img/logo-horizontal_light.svg" media="(prefers-color-scheme: light)"><img src="/assets/img/logo-horizontal_dark.svg" alt="KS-Werkstatt.de" width="160" height="30"></picture><p>Probleme lösen in Kunststoff. 3D-Druck aus Striegistal in Mittelsachsen.</p></div>
+      <div><h2>Leistungen</h2><ul>
+        <li><a href="/v2/shop">Shop</a></li><li><a href="/v2/hausmodelle">Hausmodelle</a></li><li><a href="/v2/3d-druck">3D-Druck und Ersatzteile</a></li><li><a href="/v2/aufsteller">Aufsteller</a></li></ul></div>
+      <div><h2>Werkstatt</h2><ul>
+        <li><a href="/v2/#ueber">Über mich</a></li><li><a href="/v2/#fragen">Häufige Fragen</a></li><li><a href="/v2/kontakt">Kontakt</a></li><li><a href="mailto:info@ks-werkstatt.de">info@ks-werkstatt.de</a></li></ul></div>
+      <div><h2>Rechtliches</h2><ul>
+        <li><a href="/v2/impressum.html">Impressum</a></li><li><a href="/v2/datenschutz.html">Datenschutz</a></li></ul></div>
+    </div>
+    <div class="footer-base"><span>© <span id="jahr">2026</span> KS-Werkstatt.de</span><span>Falko Thomale, Striegistal</span></div>
   </div>
 </footer>
-
 <dialog class="lightbox" aria-label="Bildansicht">
   <img alt="">
   <button type="button" class="lb-close" aria-label="Schließen">✕</button>
@@ -135,7 +112,6 @@
   <button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>
   <span class="lb-count"></span>
 </dialog>
-<a class="mobile-cta btn" href="/v2/kontakt">✉️ Anfrage stellen<span class="cart-count" hidden></span></a>
 <script src="/v2/assets/js/main.js?v=1" defer></script>
 </body>
 </html>

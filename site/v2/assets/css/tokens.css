@@ -1,0 +1,54 @@
+/* KS-Werkstatt.de · Markenwerte aus dem Corporate Design v3 (Anthrazit, Orange, Sand, Montserrat) */
+@font-face { font-family: "Montserrat"; src: url("/assets/fonts/montserrat-latin.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.5rem, 5vw + 1rem, 5rem);
+  --text-section: clamp(1.875rem, 2.5vw + 1rem, 3.25rem); --text-title: clamp(1.125rem, 0.75vw + 0.875rem, 1.5rem); --text-lead: clamp(1.0625rem, 0.35vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1200px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --nav-h: 72px;
+
+  /* dunkel = Markenstandard */
+  color-scheme: dark;
+  --color-paper: oklch(25.6% 0.019 249);      /* #1C242C */
+  --color-paper-2: oklch(30% 0.023 249);
+  --color-paper-3: oklch(34.3% 0.027 249);    /* Anthrazit #2E3A46 */
+  --color-ink: oklch(94% 0.012 77);
+  --color-ink-2: oklch(86% 0.014 77);
+  --color-muted: oklch(74% 0.019 255);        /* Grau */
+  --color-rule: oklch(42% 0.024 250);
+  --color-accent: oklch(76.9% 0.165 70);      /* Orange #F59E0B */
+  --color-accent-hover: oklch(83.9% 0.146 81);
+  --color-on-accent: oklch(25.6% 0.019 249);
+  --color-accent-ink: var(--color-on-accent);
+  --color-link: oklch(78% 0.16 70);
+  --color-slogan: oklch(76.9% 0.165 70);
+  --color-focus: oklch(80% 0.18 72);
+  --color-overlay: oklch(18% 0.015 249 / 0.94);
+  --color-scrim: oklch(18% 0.015 249 / 0.72);
+  --color-on-scrim: oklch(96% 0.01 77);
+  --color-error: oklch(72% 0.15 27); --color-success: oklch(78% 0.13 150);
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif; --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --display-weight: 800;
+  --radius-card: 12px; --radius-inner: 8px; --radius-control: 10px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.025em;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --color-paper: oklch(97.8% 0.009 78);     /* #FBF7F1 */
+    --color-paper-2: oklch(94.6% 0.023 72);   /* Sand #F7EBDD */
+    --color-paper-3: oklch(91.5% 0.024 72);
+    --color-ink: oklch(25.6% 0.019 249);
+    --color-ink-2: oklch(34.3% 0.027 249);
+    --color-muted: oklch(47% 0.022 251);
+    --color-rule: oklch(86% 0.018 72);
+    --color-link: oklch(51.2% 0.134 49);
+    --color-slogan: oklch(60% 0.148 53);
+    --color-focus: oklch(55% 0.18 55);
+    --color-error: oklch(48% 0.17 27); --color-success: oklch(45% 0.11 150);
+  }
+}

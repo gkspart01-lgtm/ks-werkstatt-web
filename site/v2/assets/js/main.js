@@ -23,7 +23,7 @@
     var im = lbImgs[lbIdx];
     lb.querySelector("img").src = im.dataset.full || im.src;
     lb.querySelector("img").alt = im.alt;
-    lb.querySelector(".lb-count").textContent = (lbImgs.length > 1 ? (lbIdx + 1) + " / " + lbImgs.length + " · " : "") + "🔍 Doppeltippen zum Zoomen";
+    lb.querySelector(".lb-count").textContent = (lbImgs.length > 1 ? (lbIdx + 1) + " / " + lbImgs.length + " · " : "") + "Doppeltippen zum Zoomen";
     lb.querySelector(".lb-prev").hidden = lb.querySelector(".lb-next").hidden = lbImgs.length < 2;
   }
   if (lb) {
@@ -171,7 +171,7 @@
     document.querySelectorAll(".add").forEach(function (b) {
       var on = state.cart.indexOf(b.dataset.product) >= 0;
       b.classList.toggle("added", on);
-      b.textContent = on ? "✓ In der Anfrage" : "＋ Zur Anfrage";
+      b.textContent = on ? "In der Anfrage" : "Zur Anfrage";
     });
   }
 
@@ -259,7 +259,7 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
-      if (res.ok) { done(); show(true, "Danke! 🙌 Deine Anfrage ist angekommen. Ich melde mich bald."); }
+      if (res.ok) { done(); show(true, "Danke! Deine Anfrage ist angekommen. Ich melde mich bald."); }
       else show(false, res.d.error || "Das hat leider nicht geklappt. Versuch es bitte später nochmal oder schreib mir eine E-Mail.");
     }).catch(function () {
       show(false, "Keine Verbindung. Versuch es bitte später nochmal oder schreib mir eine E-Mail.");
