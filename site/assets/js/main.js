@@ -253,6 +253,19 @@
     });
     form.querySelectorAll('input[name="versand"]').forEach(function (r) { r.checked = r.value === state.versand; });
     renderTotals();
+    syncDefaultText();
+  }
+  // Standardtext im Nachrichtenfeld, solange Produkte in der Anfrage sind.
+  // Eigener Text wird nie überschrieben; der unveränderte Standardtext verschwindet ohne Produkte.
+  var DEFAULT_TEXT = "Hallo Falko,\nich hätte gern ein Angebot für die Produkte oben. Melde dich bitte mit Farben, Gesamtpreis und Versand.\n\nViele Grüße";
+  function syncDefaultText() {
+    var m = form && form.elements.nachricht;
+    if (!m) return;
+    var v = m.value.trim();
+    if (state.cart.length && v === "") m.value = DEFAULT_TEXT;
+    else if (!state.cart.length && v === DEFAULT_TEXT) m.value = "";
+    else return;
+    state.fields.nachricht = m.value; save();
   }
   if (form) form.querySelectorAll('input[name="versand"]').forEach(function (r) {
     r.addEventListener("change", function () { if (r.checked) { state.versand = r.value; save(); renderTotals(); } });
