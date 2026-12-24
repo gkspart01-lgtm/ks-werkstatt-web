@@ -403,3 +403,4 @@ textarea { min-height: 150px; resize: vertical; }
 .adresse > p { margin: 0 0 .5rem; }
 .cart-list .unit, .cart-list .line-total { white-space: nowrap; }
 .calc-ship { flex: 1 1 100%; margin: 0; }
+.form-muster { padding: 1.2rem 1.4rem; } .form-muster ul { padding-left: 1.1rem; } .form-muster li { margin: .5rem 0; }
