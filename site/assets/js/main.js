@@ -151,7 +151,7 @@
   // Anfrage (Produkte + Formularfelder) bleibt beim Seitenwechsel erhalten.
   // Gespeichert wird nur im Browser (sessionStorage), bis der Tab geschlossen wird.
   var KEY = "ksw-anfrage";
-  var FIELDS = ["name", "email", "telefon", "bereich", "nachricht"];
+  var FIELDS = ["name", "email", "telefon", "bereich", "nachricht", "strasse", "plz", "ort"];
   var state = { cart: [], fields: {} };
   try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch (e) {}
   state.cart = state.cart || []; state.fields = state.fields || {};
@@ -166,6 +166,12 @@
   function shipCost() {
     if (state.versand !== "versand") return 0;
     return state.cart.reduce(function (m, it) { return Math.max(m, it.ship || 0); }, 0);
+  }
+  // Versandart des teuersten Versands (z. B. "DHL Paket")
+  function shipName() {
+    var best = null;
+    state.cart.forEach(function (it) { if (!best || (it.ship || 0) > (best.ship || 0)) best = it; });
+    return best && best.shipName || "DHL Warensendung";
   }
   function sum() { return state.cart.reduce(function (s, it) { return s + (it.price || 0) * it.qty; }, 0); }
 
@@ -193,7 +199,8 @@
       if (i >= 0) state.cart.splice(i, 1);
       else {
         state.cart.push({ id: b.dataset.product, name: b.dataset.name || b.dataset.product,
-          price: parseFloat(b.dataset.price) || 0, ship: parseFloat(b.dataset.ship) || 0, qty: 1, note: "" });
+          price: parseFloat(b.dataset.price) || 0, ship: parseFloat(b.dataset.ship) || 0,
+          shipName: b.dataset.shipname || "DHL Warensendung", qty: 1, note: "" });
         state.fields.bereich = "Shop-Artikel";
       }
       save(); renderCount(); renderCart();
@@ -212,6 +219,8 @@
     var ship = shipCost(), total = sum() + ship;
     t.querySelector(".t-sum").textContent = eur(sum());
     t.querySelector(".t-ship").textContent = state.versand === "versand" ? eur(ship) : "entfällt";
+    var sn = t.querySelector(".t-shipname"); if (sn) sn.textContent = state.versand === "versand" ? " (" + shipName() + ")" : "";
+    var ad = form.querySelector(".adresse"); if (ad) ad.hidden = state.versand !== "versand";
     t.querySelector(".t-total").textContent = eur(total);
     state.cart.forEach(function (it, i) {
       var lt = form.querySelector('.cart-list li[data-i="' + i + '"] .line-total');
@@ -245,6 +254,11 @@
       if (it.price) row.appendChild(el("span", "unit", "à " + eur(it.price)));
       row.appendChild(el("span", "line-total"));
       li.appendChild(row);
+      if (it.details && it.details.length) {
+        var dl = el("ul", "item-details");
+        it.details.forEach(function (d) { dl.appendChild(el("li", null, d)); });
+        li.appendChild(dl);
+      }
       var n = el("input", "item-note"); n.type = "text"; n.maxLength = 200; n.value = it.note || "";
       n.placeholder = "Notiz, z. B. Farbe"; n.setAttribute("aria-label", "Notiz zu " + it.name);
       n.addEventListener("input", function () { it.note = n.value; save(); });
@@ -270,6 +284,47 @@
   if (form) form.querySelectorAll('input[name="versand"]').forEach(function (r) {
     r.addEventListener("change", function () { if (r.checked) { state.versand = r.value; save(); renderTotals(); } });
   });
+
+  // Preisrechner Hausmodell (/hausmodelle): unverbindliche Schätzung, legt das Modell in die Anfrage
+  var calc = document.querySelector(".calc");
+  if (calc) {
+    var P = { basis: 39, etage: 15, etageM2: 0.25, gelaendeM2: 0.04, weg: 6, gruen: 3, fassade: 1.5,
+      neben: 25, extra: 4, abnehmbar: 10, innen: 8, sockel: 15, farbig: 0.25 };
+    var SCALE = { "1:200": 0.8, "1:100": 1, "1:50": 1.6 };
+    var num = function (n) { var v = parseFloat((calc.querySelector("[name=" + n + "]").value || "0").replace(",", ".")); return v > 0 ? v : 0; };
+    var on = function (n) { return calc.querySelector("[name=" + n + "]").checked; };
+    var calcResult = function () {
+      var voll = Math.round(num("voll")), dach = on("dach") ? 0.5 : 0, m2 = num("m2"), g = num("gelaende");
+      var v = (voll + dach) * (P.etage + P.etageM2 * m2) + g * P.gelaendeM2
+        + num("wege") * P.weg + num("gruen") * P.gruen + num("fassade") * P.fassade
+        + num("neben") * P.neben + num("extras") * P.extra
+        + (on("abnehmbar") ? voll * P.abnehmbar : 0) + (on("innen") ? voll * P.innen : 0) + (on("sockel") ? P.sockel : 0);
+      var scale = calc.querySelector("[name=massstab]").value;
+      var total = (P.basis + v * SCALE[scale]) * (on("farbig") ? 1 + P.farbig : 1);
+      var d = ["Maßstab " + scale,
+        voll + (voll === 1 ? " Etage" : " Etagen") + " à " + m2 + " m²" + (dach ? " + einfaches Dach" : "")];
+      if (g) d.push("Gelände " + g + " m²");
+      [["wege", "Mauern, Wege, Einfahrten"], ["gruen", "Bäume, Hecken, Sträucher"], ["fassade", "Fassadenelemente"],
+       ["neben", "Nebengebäude"], ["extras", "Extras"]].forEach(function (x) { var n = num(x[0]); if (n) d.push(n + " × " + x[1]); });
+      [["abnehmbar", "Etagen und Dach abnehmbar"], ["innen", "Innenwände"], ["farbig", "Mehrfarbig"], ["sockel", "Sockel mit Namensschild"]]
+        .forEach(function (x) { if (on(x[0])) d.push(x[1]); });
+      var docs = Array.prototype.filter.call(calc.querySelectorAll("[name=unterlagen]"), function (c) { return c.checked; })
+        .map(function (c) { return c.value; });
+      d.push("Unterlagen: " + (docs.length ? docs.join(", ") : "noch keine"));
+      return { price: Math.round(total), scale: scale, details: d };
+    };
+    var out = calc.querySelector(".calc-price");
+    var upd = function () { out.textContent = eur(calcResult().price); };
+    calc.addEventListener("input", upd); calc.addEventListener("change", upd); upd();
+    calc.querySelector(".calc-add").addEventListener("click", function () {
+      var r = calcResult();
+      state.cart.push({ id: "hausmodell-" + Date.now(), name: "Hausmodell " + r.scale + " (Kalkulation)", price: r.price,
+        ship: 7.69, shipName: "DHL Paket", qty: 1, note: "", details: r.details });
+      state.fields.bereich = "Hausmodell / Aufsteller";
+      save(); renderCount();
+      calc.querySelector(".calc-done").hidden = false;
+    });
+  }
 
   renderCount();
   if (!form) return;
@@ -300,11 +355,16 @@
         var l = "- " + it.qty + " × " + it.name;
         if (it.price) l += " à " + eur(it.price) + " = " + eur(it.price * it.qty);
         if (it.note) l += " (Notiz: " + it.note.replace(/[\r\n]+/g, " ") + ")";
+        if (it.details) l += "\n" + it.details.map(function (d) { return "    · " + d; }).join("\n");
         return l;
       });
       var ship = shipCost();
       lines.push("");
-      lines.push(state.versand === "versand" ? "Lieferung: Versand mit DHL Warensendung, " + eur(ship) : "Lieferung: Abholung in Striegistal");
+      if (state.versand === "versand") {
+        lines.push("Lieferung: Versand mit " + shipName() + ", " + eur(ship));
+        var adr = ["strasse", "plz", "ort"].map(function (n) { return (data.get(n) || "").trim(); });
+        if (adr.join("")) lines.push("Lieferadresse: " + adr[0] + ", " + (adr[1] + " " + adr[2]).trim());
+      } else lines.push("Lieferung: Abholung in Striegistal");
       lines.push("Gesamt (unverbindlich): " + eur(sum() + ship));
       var list = PREFIX + "\n" + lines.join("\n");
       data.set("nachricht", list + "\n\n" + (data.get("nachricht") || ""));

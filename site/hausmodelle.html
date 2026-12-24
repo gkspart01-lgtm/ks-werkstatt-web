@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20">
+  <link rel="stylesheet" href="/assets/css/style.css?v=21">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -46,7 +46,7 @@
         <p class="lead">Ob Eigenheim, Elternhaus oder Neubau: Ich drucke dein Haus im Maßstab, mit abnehmbaren Etagen, echtem Gelände und in deinen Farben.</p>
         <div class="cta">
           <a class="btn" href="/kontakt?thema=hausmodell">Hausmodell anfragen</a>
-          <a class="btn btn-ghost" href="#moeglichkeiten">Was alles geht</a>
+          <a class="btn btn-ghost" href="#preis">Preis berechnen</a>
         </div>
       </div>
       <img class="hero-mark house-hero" src="/assets/img/hausmodell-explosion.svg" alt="Hausmodell mit abgehobenem Dach und Obergeschoss, Gelände, Einfahrt und Stützmauer" width="400" height="300">
@@ -106,7 +106,52 @@
     </div>
   </section>
 
-  <section class="section-alt">
+  <section id="preis" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Preisrechner</p>
+        <h2>Was kostet dein Modell?</h2>
+        <p>Trag ein, was dein Modell haben soll. Der Preis ist eine unverbindliche Schätzung. Das genaue Angebot bekommst du, wenn ich deine Unterlagen gesehen habe.</p>
+      </div>
+      <div class="calc card">
+        <div class="calc-grid">
+          <div class="field"><label for="c-massstab">Maßstab</label><select id="c-massstab" name="massstab"><option value="1:200">1:200 (klein, ca. 6 × 6 cm bei 150 m² Grundfläche)</option><option value="1:100" selected>1:100 (Standard)</option><option value="1:50">1:50 (groß)</option></select></div>
+          <div class="field"><label for="c-voll">Etagen</label><input id="c-voll" name="voll" type="number" min="1" max="10" value="2" inputmode="numeric"><small>Keller und ausgebautes Dachgeschoss zählen als ganze Etage.</small></div>
+          <div class="field"><label class="check"><input type="checkbox" name="dach" checked> <span>Einfaches Dach dazu (zählt als halbe Etage, egal ob flach oder Satteldach)</span></label></div>
+          <div class="field"><label for="c-m2">Fläche pro Etage in m²</label><input id="c-m2" name="m2" type="number" min="0" max="2000" value="100" inputmode="numeric"></div>
+          <div class="field"><label for="c-gelaende">Gelände in m² (0 = ohne)</label><input id="c-gelaende" name="gelaende" type="number" min="0" max="10000" value="0" inputmode="numeric"></div>
+          <div class="field"><label for="c-wege">Mauern, Wege, Einfahrten</label><input id="c-wege" name="wege" type="number" min="0" max="99" value="0" inputmode="numeric"></div>
+          <div class="field"><label for="c-gruen">Bäume, Hecken, Sträucher</label><input id="c-gruen" name="gruen" type="number" min="0" max="99" value="0" inputmode="numeric"></div>
+          <div class="field"><label for="c-fassade">Fassadenelemente</label><input id="c-fassade" name="fassade" type="number" min="0" max="500" value="0" inputmode="numeric"><small>Fenster, Türen, Gauben, Balkone, Fensterläden</small></div>
+          <div class="field"><label for="c-neben">Nebengebäude</label><input id="c-neben" name="neben" type="number" min="0" max="20" value="0" inputmode="numeric"><small>Garage, Carport, Gartenhaus</small></div>
+          <div class="field"><label for="c-extras">Extras</label><input id="c-extras" name="extras" type="number" min="0" max="99" value="0" inputmode="numeric"><small>Wärmepumpe außen, Bank, Mülltonnen, Briefkasten, Auto, Pool, Solaranlage</small></div>
+        </div>
+        <fieldset class="calc-opts">
+          <legend>Ausstattung</legend>
+          <label class="check"><input type="checkbox" name="abnehmbar"> <span>Etagen und Dach abnehmbar (+10 € je Etage)</span></label>
+          <label class="check"><input type="checkbox" name="innen"> <span>Innenwände (+8 € je Etage)</span></label>
+          <label class="check"><input type="checkbox" name="farbig"> <span>Mehrfarbig: Haus, Dach und Gelände in eigenen Farben (+25 %)</span></label>
+          <label class="check"><input type="checkbox" name="sockel"> <span>Sockel mit Namensschild (+15 €)</span></label>
+        </fieldset>
+        <fieldset class="calc-opts">
+          <legend>Was hast du schon?</legend>
+          <label class="check"><input type="checkbox" name="unterlagen" value="Bauplan/Grundriss"> <span>Bauplan oder Grundriss</span></label>
+          <label class="check"><input type="checkbox" name="unterlagen" value="Fotos"> <span>Fotos von allen Seiten</span></label>
+          <label class="check"><input type="checkbox" name="unterlagen" value="CAD-/3D-Datei"> <span>CAD- oder 3D-Datei</span></label>
+        </fieldset>
+        <div class="calc-foot">
+          <p class="calc-sum">Geschätzt <strong class="calc-price"></strong><small>zzgl. Versand als DHL Paket 7,69 € oder Abholung</small></p>
+          <button type="button" class="btn calc-add">＋ In die Anfrage legen</button>
+        </div>
+        <p class="calc-done" hidden>✓ Liegt in deiner Anfrage. <a href="/kontakt">Zur Anfrage</a>, dort kannst du Fotos oder Pläne erwähnen und alles abschicken.</p>
+        <details class="calc-how"><summary>So rechne ich</summary>
+          <p class="small muted">Grundpreis 39 €. Je Etage 15 € plus 0,25 € pro m² (einfaches Dach zur Hälfte). Gelände 0,04 € pro m². Mauer, Weg oder Einfahrt je 6 €. Baum, Hecke oder Strauch je 3 €. Fassadenelement je 1,50 €. Nebengebäude je 25 €. Extra je 4 €. Abnehmbar 10 € und Innenwände 8 € je Etage. Sockel 15 €. Alles außer dem Grundpreis mal Maßstab (1:200 × 0,8, 1:100 × 1, 1:50 × 1,6). Mehrfarbig +25 % auf alles.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Anfrage</p>
@@ -135,6 +180,6 @@
   <button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>
   <span class="lb-count"></span>
 </dialog>
-<script src="/assets/js/main.js?v=20" defer></script>
+<script src="/assets/js/main.js?v=21" defer></script>
 </body>
 </html>
