@@ -327,6 +327,37 @@
     });
   }
 
+  // Muster-Widerrufsformular (/widerruf.html): kopieren oder in die Anfrage übernehmen, ohne Unterschriftszeile
+  var muster = document.querySelector(".form-muster");
+  if (muster) {
+    var MUSTER = "Muster-Widerrufsformular\n\n" +
+      "An Falko Thomale, KS-Werkstatt.de, Richard-Witzsch-Straße 8, 09661 Striegistal, E-Mail: info@ks-werkstatt.de:\n\n" +
+      "Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*):\n\n\n" +
+      "Bestellt am (*)/erhalten am (*):\n\n" +
+      "Name des/der Verbraucher(s):\n\n" +
+      "Anschrift des/der Verbraucher(s):\n\n" +
+      "Datum:\n\n" +
+      "(*) Unzutreffendes streichen.";
+    var mStatus = document.querySelector(".muster-status");
+    var copyFallback = function () {
+      var t = document.createElement("textarea"); t.value = MUSTER; t.setAttribute("readonly", "");
+      t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(t); return ok;
+    };
+    var copied = function (ok) { mStatus.textContent = ok ? "✓ Kopiert. Du kannst das Formular jetzt in eine E-Mail einfügen." : "Kopieren ging nicht. Markier den Text oben bitte selbst."; };
+    document.querySelector('[data-muster="copy"]').addEventListener("click", function () {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(MUSTER).then(function () { copied(true); }, function () { copied(copyFallback()); });
+      else copied(copyFallback());
+    });
+    document.querySelector('[data-muster="anfrage"]').addEventListener("click", function () {
+      var cur = (state.fields.nachricht || "").trim();
+      state.fields.nachricht = cur && cur.indexOf("Muster-Widerrufsformular") < 0 ? cur + "\n\n" + MUSTER : MUSTER;
+      state.fields.bereich = "Sonstiges";
+      save(); location.href = "/kontakt";
+    });
+  }
+
   renderCount();
   if (!form) return;
 
