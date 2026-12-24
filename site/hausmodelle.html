@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=21">
+  <link rel="stylesheet" href="/assets/css/style.css?v=22">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -130,22 +130,17 @@
           <legend>Ausstattung</legend>
           <label class="check"><input type="checkbox" name="abnehmbar"> <span>Etagen und Dach abnehmbar (+10 € je Etage)</span></label>
           <label class="check"><input type="checkbox" name="innen"> <span>Innenwände (+8 € je Etage)</span></label>
-          <label class="check"><input type="checkbox" name="farbig"> <span>Mehrfarbig: Haus, Dach und Gelände in eigenen Farben (+25 %)</span></label>
+          <label class="check"><input type="checkbox" name="farbig"> <span>Mehrfarbig: Haus, Dach und Gelände in eigenen Farben (ohne Aufpreis)</span></label>
           <label class="check"><input type="checkbox" name="sockel"> <span>Sockel mit Namensschild (+15 €)</span></label>
         </fieldset>
-        <fieldset class="calc-opts">
-          <legend>Was hast du schon?</legend>
-          <label class="check"><input type="checkbox" name="unterlagen" value="Bauplan/Grundriss"> <span>Bauplan oder Grundriss</span></label>
-          <label class="check"><input type="checkbox" name="unterlagen" value="Fotos"> <span>Fotos von allen Seiten</span></label>
-          <label class="check"><input type="checkbox" name="unterlagen" value="CAD-/3D-Datei"> <span>CAD- oder 3D-Datei</span></label>
-        </fieldset>
         <div class="calc-foot">
-          <p class="calc-sum">Geschätzt <strong class="calc-price"></strong><small>zzgl. Versand als DHL Paket 7,69 € oder Abholung</small></p>
+          <div class="field calc-ship"><label for="c-versand">Versand</label><select id="c-versand" name="versandart"><option value="5">Normal: DHL Paket, 7,69 €</option><option value="10">Groß: DHL Paket 10 kg, 11,49 €</option></select><small>Groß für Modelle in 1:50 oder mit viel Gelände. Abholung in Striegistal wählst du in der Anfrage.</small></div>
+          <p class="calc-sum">Geschätzt <strong class="calc-price"></strong><small>zzgl. Versand oder Abholung</small></p>
           <button type="button" class="btn calc-add">＋ In die Anfrage legen</button>
         </div>
         <p class="calc-done" hidden>✓ Liegt in deiner Anfrage. <a href="/kontakt">Zur Anfrage</a>, dort kannst du Fotos oder Pläne erwähnen und alles abschicken.</p>
         <details class="calc-how"><summary>So rechne ich</summary>
-          <p class="small muted">Grundpreis 39 €. Je Etage 15 € plus 0,25 € pro m² (einfaches Dach zur Hälfte). Gelände 0,04 € pro m². Mauer, Weg oder Einfahrt je 6 €. Baum, Hecke oder Strauch je 3 €. Fassadenelement je 1,50 €. Nebengebäude je 25 €. Extra je 4 €. Abnehmbar 10 € und Innenwände 8 € je Etage. Sockel 15 €. Alles außer dem Grundpreis mal Maßstab (1:200 × 0,8, 1:100 × 1, 1:50 × 1,6). Mehrfarbig +25 % auf alles.</p>
+          <p class="small muted">Grundpreis 39 €. Je Etage 15 € plus 0,25 € pro m² (einfaches Dach zur Hälfte). Gelände 0,04 € pro m². Mauer, Weg oder Einfahrt je 6 €. Baum, Hecke oder Strauch je 3 €. Fassadenelement je 1,50 €. Nebengebäude je 25 €. Extra je 4 €. Abnehmbar 10 € und Innenwände 8 € je Etage. Sockel 15 €. Alles außer dem Grundpreis mal Maßstab (1:200 × 0,8, 1:100 × 1, 1:50 × 1,6). Mehrfarbig ohne Aufpreis.</p>
         </details>
       </div>
     </div>
@@ -180,6 +175,6 @@
   <button type="button" class="lb-next" aria-label="Nächstes Bild">›</button>
   <span class="lb-count"></span>
 </dialog>
-<script src="/assets/js/main.js?v=21" defer></script>
+<script src="/assets/js/main.js?v=22" defer></script>
 </body>
 </html>

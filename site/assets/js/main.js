@@ -289,7 +289,8 @@
   var calc = document.querySelector(".calc");
   if (calc) {
     var P = { basis: 39, etage: 15, etageM2: 0.25, gelaendeM2: 0.04, weg: 6, gruen: 3, fassade: 1.5,
-      neben: 25, extra: 4, abnehmbar: 10, innen: 8, sockel: 15, farbig: 0.25 };
+      neben: 25, extra: 4, abnehmbar: 10, innen: 8, sockel: 15 };
+    var SHIP = { "5": [7.69, "DHL Paket bis 5 kg"], "10": [11.49, "DHL Paket bis 10 kg"] };
     var SCALE = { "1:200": 0.8, "1:100": 1, "1:50": 1.6 };
     var num = function (n) { var v = parseFloat((calc.querySelector("[name=" + n + "]").value || "0").replace(",", ".")); return v > 0 ? v : 0; };
     var on = function (n) { return calc.querySelector("[name=" + n + "]").checked; };
@@ -300,7 +301,7 @@
         + num("neben") * P.neben + num("extras") * P.extra
         + (on("abnehmbar") ? voll * P.abnehmbar : 0) + (on("innen") ? voll * P.innen : 0) + (on("sockel") ? P.sockel : 0);
       var scale = calc.querySelector("[name=massstab]").value;
-      var total = (P.basis + v * SCALE[scale]) * (on("farbig") ? 1 + P.farbig : 1);
+      var total = P.basis + v * SCALE[scale];
       var d = ["Maßstab " + scale,
         voll + (voll === 1 ? " Etage" : " Etagen") + " à " + m2 + " m²" + (dach ? " + einfaches Dach" : "")];
       if (g) d.push("Gelände " + g + " m²");
@@ -308,18 +309,18 @@
        ["neben", "Nebengebäude"], ["extras", "Extras"]].forEach(function (x) { var n = num(x[0]); if (n) d.push(n + " × " + x[1]); });
       [["abnehmbar", "Etagen und Dach abnehmbar"], ["innen", "Innenwände"], ["farbig", "Mehrfarbig"], ["sockel", "Sockel mit Namensschild"]]
         .forEach(function (x) { if (on(x[0])) d.push(x[1]); });
-      var docs = Array.prototype.filter.call(calc.querySelectorAll("[name=unterlagen]"), function (c) { return c.checked; })
-        .map(function (c) { return c.value; });
-      d.push("Unterlagen: " + (docs.length ? docs.join(", ") : "noch keine"));
       return { price: Math.round(total), scale: scale, details: d };
     };
     var out = calc.querySelector(".calc-price");
     var upd = function () { out.textContent = eur(calcResult().price); };
+    // 1:50 braucht meist den großen Karton
+    var ms = calc.querySelector("[name=massstab]"), vs = calc.querySelector("[name=versandart]");
+    ms.addEventListener("change", function () { vs.value = ms.value === "1:50" ? "10" : "5"; });
     calc.addEventListener("input", upd); calc.addEventListener("change", upd); upd();
     calc.querySelector(".calc-add").addEventListener("click", function () {
       var r = calcResult();
       state.cart.push({ id: "hausmodell-" + Date.now(), name: "Hausmodell " + r.scale + " (Kalkulation)", price: r.price,
-        ship: 7.69, shipName: "DHL Paket", qty: 1, note: "", details: r.details });
+        ship: SHIP[vs.value][0], shipName: SHIP[vs.value][1], qty: 1, note: "", details: r.details });
       state.fields.bereich = "Hausmodell / Aufsteller";
       save(); renderCount();
       calc.querySelector(".calc-done").hidden = false;
