@@ -296,7 +296,6 @@ textarea { min-height: 150px; resize: vertical; }
 .faq summary::after { content: "+"; color: var(--accent-ink); font-weight: 800; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: .7rem 0 0; color: var(--grau); }
-.foot-nav { flex-wrap: wrap; }
 
 /* Bildergalerie im Shop */
 .slider { position: relative; aspect-ratio: 1 / 1; background: var(--input); }
