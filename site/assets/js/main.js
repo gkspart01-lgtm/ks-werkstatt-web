@@ -155,7 +155,19 @@
   var state = { cart: [], fields: {} };
   try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch (e) {}
   state.cart = state.cart || []; state.fields = state.fields || {};
+  // Warenkorb-Einträge: { id, name, price, ship, qty, note }; alte Einträge (nur Text) übernehmen
+  state.cart = state.cart.map(function (it) {
+    return typeof it === "string" ? { id: it, name: it, price: 0, ship: 0, qty: 1, note: "" } : it;
+  });
+  if (!state.versand) state.versand = "versand";
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function find(id) { for (var i = 0; i < state.cart.length; i++) if (state.cart[i].id === id) return i; return -1; }
+  function eur(n) { return n.toFixed(2).replace(".", ",") + " €"; }
+  function shipCost() {
+    if (state.versand !== "versand") return 0;
+    return state.cart.reduce(function (m, it) { return Math.max(m, it.ship || 0); }, 0);
+  }
+  function sum() { return state.cart.reduce(function (s, it) { return s + (it.price || 0) * it.qty; }, 0); }
 
   function renderCount() {
     document.querySelectorAll(".cart-count").forEach(function (el) {
@@ -169,7 +181,7 @@
       el.querySelector(".cart-n").textContent = state.cart.length;
     });
     document.querySelectorAll(".add").forEach(function (b) {
-      var on = state.cart.indexOf(b.dataset.product) >= 0;
+      var on = find(b.dataset.product) >= 0;
       b.classList.toggle("added", on);
       b.textContent = on ? "✓ In der Anfrage" : "＋ Zur Anfrage";
     });
@@ -177,10 +189,13 @@
 
   document.querySelectorAll(".add").forEach(function (b) {
     b.addEventListener("click", function () {
-      var p = b.dataset.product;
-      var i = state.cart.indexOf(p);
+      var i = find(b.dataset.product);
       if (i >= 0) state.cart.splice(i, 1);
-      else { state.cart.push(p); state.fields.bereich = "Shop-Artikel"; }
+      else {
+        state.cart.push({ id: b.dataset.product, name: b.dataset.name || b.dataset.product,
+          price: parseFloat(b.dataset.price) || 0, ship: parseFloat(b.dataset.ship) || 0, qty: 1, note: "" });
+        state.fields.bereich = "Shop-Artikel";
+      }
       save(); renderCount(); renderCart();
     });
   });
@@ -188,21 +203,60 @@
   var form = document.querySelector("form.kontakt");
   var PREFIX = "Ich interessiere mich für:";
 
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderTotals() {
+    if (!form) return;
+    var t = form.querySelector(".cart-totals");
+    if (!t) return;
+    var ship = shipCost(), total = sum() + ship;
+    t.querySelector(".t-sum").textContent = eur(sum());
+    t.querySelector(".t-ship").textContent = state.versand === "versand" ? eur(ship) : "entfällt";
+    t.querySelector(".t-total").textContent = eur(total);
+    state.cart.forEach(function (it, i) {
+      var lt = form.querySelector('.cart-list li[data-i="' + i + '"] .line-total');
+      if (lt) lt.textContent = it.price ? eur(it.price * it.qty) : "";
+    });
+  }
+
   function renderCart() {
     if (!form) return;
     var box = form.querySelector(".cart"), list = form.querySelector(".cart-list");
     box.hidden = state.cart.length === 0;
     list.innerHTML = "";
-    state.cart.forEach(function (p, i) {
-      var li = document.createElement("li");
-      li.textContent = p;
-      var x = document.createElement("button");
-      x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", p + " entfernen");
+    state.cart.forEach(function (it, i) {
+      var li = el("li"); li.dataset.i = i;
+      var top = el("div", "item-top");
+      top.appendChild(el("span", "item-name", it.name));
+      var x = el("button", "item-x", "✕");
+      x.type = "button"; x.setAttribute("aria-label", it.name + " entfernen");
       x.addEventListener("click", function () { state.cart.splice(i, 1); save(); renderCount(); renderCart(); });
-      li.appendChild(x);
+      top.appendChild(x);
+      li.appendChild(top);
+      var row = el("div", "item-row");
+      var ql = el("label", "qty"); ql.appendChild(el("span", null, "Anzahl"));
+      var q = el("input"); q.type = "number"; q.min = "1"; q.max = "999"; q.inputMode = "numeric"; q.value = it.qty;
+      q.setAttribute("aria-label", "Anzahl " + it.name);
+      q.addEventListener("input", function () {
+        var v = parseInt(q.value, 10); it.qty = v > 0 ? Math.min(v, 999) : 1; save(); renderTotals();
+      });
+      q.addEventListener("change", function () { q.value = it.qty; });
+      ql.appendChild(q); row.appendChild(ql);
+      if (it.price) row.appendChild(el("span", "unit", "à " + eur(it.price)));
+      row.appendChild(el("span", "line-total"));
+      li.appendChild(row);
+      var n = el("input", "item-note"); n.type = "text"; n.maxLength = 200; n.value = it.note || "";
+      n.placeholder = "Notiz, z. B. Farbe"; n.setAttribute("aria-label", "Notiz zu " + it.name);
+      n.addEventListener("input", function () { it.note = n.value; save(); });
+      li.appendChild(n);
       list.appendChild(li);
     });
+    form.querySelectorAll('input[name="versand"]').forEach(function (r) { r.checked = r.value === state.versand; });
+    renderTotals();
   }
+  if (form) form.querySelectorAll('input[name="versand"]').forEach(function (r) {
+    r.addEventListener("change", function () { if (r.checked) { state.versand = r.value; save(); renderTotals(); } });
+  });
 
   renderCount();
   if (!form) return;
@@ -229,13 +283,23 @@
   function payload() {
     var data = new URLSearchParams(new FormData(form));
     if (state.cart.length) {
-      var list = PREFIX + "\n" + state.cart.map(function (p) { return "- " + p; }).join("\n");
+      var lines = state.cart.map(function (it) {
+        var l = "- " + it.qty + " × " + it.name;
+        if (it.price) l += " à " + eur(it.price) + " = " + eur(it.price * it.qty);
+        if (it.note) l += " (Notiz: " + it.note.replace(/[\r\n]+/g, " ") + ")";
+        return l;
+      });
+      var ship = shipCost();
+      lines.push("");
+      lines.push(state.versand === "versand" ? "Lieferung: Versand mit DHL Warensendung, " + eur(ship) : "Lieferung: Abholung in Striegistal");
+      lines.push("Gesamt (unverbindlich): " + eur(sum() + ship));
+      var list = PREFIX + "\n" + lines.join("\n");
       data.set("nachricht", list + "\n\n" + (data.get("nachricht") || ""));
     }
     return data;
   }
   function done() {
-    state = { cart: [], fields: {} };
+    state = { cart: [], fields: {}, versand: "versand" };
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     form.reset(); renderCount(); renderCart();
   }

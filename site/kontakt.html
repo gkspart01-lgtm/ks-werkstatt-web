@@ -15,7 +15,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=17">
+  <link rel="stylesheet" href="/assets/css/style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -54,6 +54,17 @@
           <p class="cart-title">🛒 In deiner Anfrage</p>
           <ul class="cart-list"></ul>
           <a class="cart-more" href="/shop">＋ Weitere Produkte</a>
+          <fieldset class="lieferung">
+            <legend>Lieferung</legend>
+            <label class="check"><input type="radio" name="versand" value="versand" checked> <span>📦 Versand mit DHL Warensendung</span></label>
+            <label class="check"><input type="radio" name="versand" value="abholung"> <span>🏠 Abholung in Striegistal</span></label>
+          </fieldset>
+          <dl class="cart-totals">
+            <div><dt>Produkte</dt><dd class="t-sum"></dd></div>
+            <div><dt>Versand</dt><dd class="t-ship"></dd></div>
+            <div class="total"><dt>Gesamt</dt><dd class="t-total"></dd></div>
+          </dl>
+          <p class="cart-hint">Unverbindlich. Versand ist der Betrag des teuersten Versands deiner Produkte. Bei großen Mengen kann der Versand im Angebot höher ausfallen.</p>
         </div>
         <div class="row">
           <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"></div>
@@ -93,6 +104,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=17" defer></script>
+<script src="/assets/js/main.js?v=18" defer></script>
 </body>
 </html>

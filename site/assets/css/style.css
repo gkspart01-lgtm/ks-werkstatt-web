@@ -360,3 +360,23 @@ textarea { min-height: 150px; resize: vertical; }
 .example + .thumbs { max-width: 900px; margin: 0 auto; justify-content: center; border-radius: 0 0 var(--radius) var(--radius); }
 .example:has(+ .thumbs) { border-radius: var(--radius) var(--radius) 0 0; }
 @media (hover: none) { .card:hover { transform: none; } }
+/* Anfrage: Anzahl, Notiz, Lieferung, Summe */
+.cart-list li { display: block; padding: .7rem 0; border-bottom: 1px solid rgba(var(--line-rgb),.15); }
+.item-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; }
+.item-row { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.cart-more { color: var(--accent-ink); }
+.qty { display: flex; align-items: center; gap: .5rem; font-size: .9rem; color: var(--grau); margin: 0; }
+.qty input { width: 5rem; padding: .45rem .6rem; }
+.unit { font-size: .9rem; color: var(--grau); }
+.line-total { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.item-note { margin-top: .5rem; padding: .5rem .7rem; font-size: .9rem; }
+.lieferung { border: 0; padding: 0; margin: 1rem 0 0; display: grid; gap: .4rem; }
+.lieferung legend { font-weight: 700; margin-bottom: .4rem; padding: 0; }
+.cart-totals { margin: 1rem 0 0; display: grid; gap: .25rem; }
+.cart-totals div { display: flex; justify-content: space-between; }
+.cart-totals dt { color: var(--grau); }
+.cart-totals dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+.cart-totals .total { padding-top: .4rem; border-top: 1px solid rgba(var(--line-rgb),.2); font-size: 1.1rem; }
+.cart-totals .total dt { color: var(--heading); font-weight: 700; }
+.cart-hint { margin: .6rem 0 0; font-size: .82rem; color: var(--grau); }
+.price .ship { display: block; margin-top: .2rem; font-size: .78rem; font-weight: 600; color: var(--grau); }
