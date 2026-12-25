@@ -35,6 +35,11 @@ type config struct {
 	MailFrom string
 	MailTo   string
 
+	BrevoAPI      string
+	BrevoKey      string
+	BrevoList     int
+	BrevoTemplate int
+
 	ContactLimit  int
 	ContactWindow time.Duration
 	TrustProxy    bool
@@ -81,6 +86,11 @@ func loadConfig() config {
 		MailFrom: env("MAIL_FROM", ""),
 		MailTo:   env("MAIL_TO", ""),
 
+		BrevoAPI:      strings.TrimRight(env("BREVO_API", "https://api.brevo.com/v3"), "/"),
+		BrevoKey:      env("BREVO_API_KEY", ""),
+		BrevoList:     envInt("BREVO_LIST_ID", 0),
+		BrevoTemplate: envInt("BREVO_TEMPLATE_ID", 0),
+
 		ContactLimit:  envInt("CONTACT_LIMIT", 5),
 		ContactWindow: envDur("CONTACT_WINDOW", time.Hour),
 		TrustProxy:    env("TRUST_PROXY", "true") == "true",
@@ -111,6 +121,8 @@ func main() {
 
 	ct := newContact(cfg)
 	go ct.limiter.cleanup(ctx)
+	nl := newNewsletter(cfg)
+	go nl.limiter.cleanup(ctx)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
@@ -118,6 +130,8 @@ func main() {
 		w.Write([]byte("ok " + st.version() + "\n"))
 	})
 	mux.HandleFunc("POST /api/kontakt", ct.handle)
+	mux.HandleFunc("GET /api/newsletter", nl.status)
+	mux.HandleFunc("POST /api/newsletter", nl.handle)
 	mux.HandleFunc("POST /_hook/github", syn.handleWebhook)
 	mux.Handle("/", st)
 
@@ -142,7 +156,7 @@ func main() {
 	if cfg.SMTPHost == "" {
 		mode = "TESTMODUS (keine Mails, nur Log)"
 	}
-	slog.Info("start", "listen", cfg.Listen, "repo", cfg.Repo, "ref", cfg.Ref, "kontakt", mode)
+	slog.Info("start", "listen", cfg.Listen, "repo", cfg.Repo, "ref", cfg.Ref, "kontakt", mode, "newsletter", nl.enabled())
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("server", "err", err)
 		os.Exit(1)

@@ -17,6 +17,9 @@ Dockerfile Image für ghcr.io (wird per GitHub Actions gebaut)
 - Kontaktformular: `POST /api/kontakt` → Mail per SMTP an `MAIL_TO`, Reply-To = Absender.
   Schutz: Honeypot-Feld, max. 5 Anfragen pro IP und Stunde, Längenprüfungen.
   Ohne `SMTP_HOST` läuft es im Testmodus (Anfrage steht nur im Container-Log).
+- Newsletter: `POST /api/newsletter` → Brevo verschickt die Bestätigungsmail (Double-Opt-in) und führt
+  die Liste. Ohne `BREVO_API_KEY`, `BREVO_LIST_ID` und `BREVO_TEMPLATE_ID` bleibt das Anmeldefeld ausgeblendet.
+  Vorlage für die Bestätigungsmail: `deploy/newsletter-bestaetigung.html`.
 
 ## Einrichtung auf dem VPS
 

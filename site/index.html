@@ -63,7 +63,7 @@
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=26">
+  <link rel="stylesheet" href="/assets/css/style.css?v=27">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -193,6 +193,22 @@
   </section>
 
 
+  <section id="newsletter" hidden>
+    <div class="wrap">
+      <form class="newsletter" action="/api/newsletter" method="post" novalidate>
+        <h2>📬 Neues aus der Werkstatt</h2>
+        <p>Neue Produkte und Projekte per E-Mail. Abmelden geht jederzeit.</p>
+        <div class="nl-row">
+          <div><label for="nl-email">E-Mail</label><input id="nl-email" name="email" type="email" required maxlength="200" autocomplete="email"></div>
+          <button class="btn" type="submit">Anmelden</button>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="nl-web">Website</label><input id="nl-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" name="einwilligung" value="ja" required> <span>Ich möchte den Newsletter von KS-Werkstatt.de mit neuen Produkten, Projekten und Angeboten per E-Mail bekommen. Das kann ich jederzeit über den Link in jeder Mail widerrufen (<a href="/datenschutz.html#newsletter">Datenschutz</a>).</span></label>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -203,6 +219,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=26" defer></script>
+<script src="/assets/js/main.js?v=27" defer></script>
 </body>
 </html>

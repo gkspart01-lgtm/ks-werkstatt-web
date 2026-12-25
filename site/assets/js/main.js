@@ -358,6 +358,30 @@
     });
   }
 
+  // Newsletter: Anmeldefeld nur zeigen, wenn der Server dafür eingerichtet ist
+  var nl = document.querySelector("form.newsletter");
+  if (nl && window.fetch) {
+    fetch("/api/newsletter", { headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { if (d.enabled) document.getElementById("newsletter").hidden = false; })
+      .catch(function () {});
+    nl.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var st = nl.querySelector(".form-status"), b = nl.querySelector("button[type=submit]");
+      var say = function (ok, text) { st.className = "form-status " + (ok ? "ok" : "err"); st.textContent = text; };
+      if (!nl.checkValidity()) { say(false, "Bitte gib deine E-Mail-Adresse an und setz das Häkchen."); return; }
+      b.disabled = true;
+      fetch(nl.action, { method: "POST", headers: { "Accept": "application/json" }, body: new URLSearchParams(new FormData(nl)) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          if (res.ok) { nl.reset(); say(true, "Fast geschafft! 📬 Klick bitte noch auf den Link in der Mail, die du gleich bekommst."); }
+          else say(false, res.d.error || "Das hat leider nicht geklappt. Versuch es bitte später nochmal.");
+        })
+        .catch(function () { say(false, "Keine Verbindung. Versuch es bitte später nochmal."); })
+        .finally(function () { b.disabled = false; });
+    });
+  }
+
   renderCount();
   if (!form) return;
 

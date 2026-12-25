@@ -217,6 +217,11 @@ textarea { min-height: 150px; resize: vertical; }
 .form-status.ok { display: block; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.5); color: var(--ok-text); }
 .form-status.err { display: block; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.5); color: var(--err-text); }
 
+/* Newsletter */
+.newsletter { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid rgba(var(--line-rgb),.16); border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem); }
+.nl-row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; margin: 1.2rem 0 1rem; }
+@media (max-width: 560px) { .nl-row { grid-template-columns: 1fr; } }
+
 /* Footer */
 .site-footer { border-top: 1px solid rgba(var(--line-rgb),.15); padding: 2.5rem 0; font-size: .9rem; color: var(--grau); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; align-items: center; }
